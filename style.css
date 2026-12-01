@@ -3812,3 +3812,18 @@ textarea{
 
 }
 
+.historyToggle{
+
+  float:right;
+
+  background:none;
+
+  border:none;
+
+  color:#00C8FF;
+
+  cursor:pointer;
+
+  font-size:16px;
+
+}
