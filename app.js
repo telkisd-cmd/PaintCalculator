@@ -1147,6 +1147,11 @@ function calcPress(value){
   document.getElementById("calcDisplay").value =
     calcValue;
 
+document.getElementById(
+  "calcExpression"
+).innerText =
+  calcValue;
+  
 }
 
 function calculateResult(){
@@ -1177,6 +1182,11 @@ result =
     result.toFixed(10)
   );
 
+document.getElementById(
+  "calcExpression"
+).innerText =
+  calcValue;
+    
 calcValue =
   result.toString();
 
