@@ -1814,15 +1814,16 @@ height:fit-content;
   display:grid;
 
   grid-template-columns:
-    160px
+    140px
     1fr
-    55px;
+    40px
+    40px;
 
   gap:12px;
 
   align-items:center;
 
-  margin-bottom:14px;
+  margin-bottom:18px;
 
 }
 
@@ -2950,13 +2951,23 @@ height:fit-content;
 
   }
 
-  .jtsRow input{
+.jtsRow input{
 
-    width:100%;
+  height:42px;
 
-    min-width:0;
+  border-radius:8px;
 
-  }
+  background:#090f1a;
+
+  border:1px solid #00b4d8;
+
+  padding:0 14px;
+
+  color:white;
+
+  font-size:15px;
+
+}
 
 }
 
@@ -3953,5 +3964,69 @@ textarea{
   font-size:12px;
 
   font-weight:700;
+
+}
+
+.jtsCardHeader{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  padding-bottom:12px;
+
+  margin-bottom:18px;
+
+  border-bottom:1px solid #1c2b47;
+
+}
+
+#zoneCounter{
+
+  color:#00b4d8;
+
+  font-size:13px;
+
+  font-weight:600;
+
+}
+
+.jtsLabel{
+
+  font-size:16px;
+
+  font-weight:700;
+
+  color:white;
+
+}
+
+.jtsSendBtn{
+
+  width:34px;
+
+  height:34px;
+
+  border-radius:8px;
+
+  background:#090f1a;
+
+  border:1px solid #22395c;
+
+  cursor:pointer;
+
+}
+
+.jtsSendBtn{
+
+  color:#00b4d8;
+
+}
+
+.jtsSendBtn:hover{
+
+  border-color:#00b4d8;
 
 }
