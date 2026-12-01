@@ -9,7 +9,7 @@ let summaryData = {
 };
 
 let currentPaintResult = {
-
+generatePDP()
   position: "",
   coat: "",
   litres: 0,
@@ -1607,6 +1607,13 @@ let loa =
       "pdpLoa"
     )?.value
   ) || 0;
+
+let height =
+  parseFloat(
+    document.getElementById(
+      "pdpHeight"
+    )?.value
+  ) || 0;
   
 let portHtml = "";
 
@@ -1621,19 +1628,51 @@ portList.forEach((s,index) => {
 
   let distance = "";
 
-  if(loa > 0){
+let distance = "";
 
-    distance =
-      Math.round(
-        loa *
-        (
-          (index + 1)
-          /
-          (portCount + 1)
-        )
-      ) + "m";
+let zoneLength = 0;
 
-  }
+let zoneArea = 0;
+
+if(loa > 0){
+
+  let currentDistance =
+    Math.round(
+      loa *
+      (
+        (index + 1)
+        /
+        portCount
+      )
+    );
+
+  let previousDistance =
+    index === 0
+      ? 0
+      : Math.round(
+          loa *
+          (
+            index /
+            portCount
+          )
+        );
+
+  zoneLength =
+    currentDistance -
+    previousDistance;
+
+  if(height > 0){
+
+  zoneArea =
+    zoneLength *
+    height;
+
+}
+
+  distance =
+    currentDistance + "m";
+
+}
 
 portHtml += `
 
@@ -1670,6 +1709,16 @@ portHtml += `
       data-side="port"
     >
 
+${
+  zoneArea > 0
+  ?
+  `<div class="sprayArea">
+     ${Math.round(zoneArea)}m²
+   </div>`
+  :
+  ""
+}
+
   </div>
 
 `;
@@ -1689,19 +1738,51 @@ stbdList.forEach((s,index) => {
 
   let distance = "";
 
-  if(loa > 0){
+let distance = "";
 
-    distance =
-      Math.round(
-        loa *
-        (
-          (index + 1)
-          /
-          (stbdCount + 1)
-        )
-      ) + "m";
+let zoneLength = 0;
 
-  }
+let zoneArea = 0;
+
+if(loa > 0){
+
+  let currentDistance =
+    Math.round(
+      loa *
+      (
+        (index + 1)
+        /
+        stbdCount
+      )
+    );
+
+  let previousDistance =
+    index === 0
+      ? 0
+      : Math.round(
+          loa *
+          (
+            index /
+            portCount
+          )
+        );
+
+  zoneLength =
+    currentDistance -
+    previousDistance;
+
+if(height > 0){
+
+  zoneArea =
+    zoneLength *
+    height;
+
+}
+  
+  distance =
+    currentDistance + "m";
+
+}
 
   stbdHtml += `
 
@@ -1738,6 +1819,16 @@ stbdList.forEach((s,index) => {
       class="sprayInput"
       data-side="stbd"
     >
+
+${
+  zoneArea > 0
+  ?
+  `<div class="sprayArea">
+     ${Math.round(zoneArea)}m²
+   </div>`
+  :
+  ""
+}
 
   </div>
 
