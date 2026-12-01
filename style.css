@@ -1584,6 +1584,8 @@ box-sizing:border-box;
 
 .calculatorCard{
 
+  position:relative;
+
   width:min(1100px,100%);
 
   margin:40px auto;
@@ -3761,6 +3763,14 @@ textarea{
 
 .calcHistoryCard{
 
+  position:absolute;
+
+  top:130px;
+
+  right:25px;
+
+  width:320px;
+
   background:#06101f;
 
   border:1px solid #16304f;
@@ -3769,7 +3779,10 @@ textarea{
 
   padding:12px;
 
-  margin-bottom:18px;
+  z-index:100;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.35);
 
 }
 
