@@ -189,9 +189,9 @@ color:#cccccc;
 
 .calcGrid button{
 
-  height:56px;
+  height:72px;
 
-  border-radius:14px;
+  border-radius:16px;
 
   background:#12284d;
 
@@ -199,7 +199,17 @@ color:#cccccc;
 
   color:white;
 
-  font-size:20px;
+  font-size:26px;
+
+  font-weight:700;
+
+  transition:.2s;
+
+}
+
+.calcGrid button:hover{
+
+  transform:translateY(-2px);
 
 }
 
@@ -213,13 +223,13 @@ color:#cccccc;
 
   color:white;
 
-  font-size:52px;
-
-  font-weight:700;
-
   text-align:right;
 
-  margin:0;
+  font-size:56px;
+
+  font-weight:800;
+
+  outline:none;
 
 }
 
@@ -1590,15 +1600,17 @@ box-sizing:border-box;
 
 .calculatorDisplay{
 
-  background:#06101f;
+  background:#020b17;
 
   border:1px solid #16304f;
 
   border-radius:18px;
 
-  padding:25px;
+  padding:20px;
 
   margin-bottom:20px;
+
+  min-height:100px;
 
 }
 
@@ -3703,3 +3715,30 @@ textarea{
 
 }
 
+.funcBtn{
+
+  background:#22395C !important;
+
+  color:#9fdfff !important;
+
+}
+
+.operatorBtn{
+
+  background:#113867 !important;
+
+  color:#00C8FF !important;
+
+}
+
+.equalsBtn{
+
+  background:#00C8FF !important;
+
+  color:#07142b !important;
+
+  font-size:34px !important;
+
+  font-weight:900 !important;
+
+}
