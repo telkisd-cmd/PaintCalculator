@@ -1287,23 +1287,31 @@ Summary
 
 </div>
 
-<div class="calcHistoryCard">
+<div class="historyContainer">
 
-<div class="calcHistoryTitle">
+  <div
+    class="historyBar"
+    onclick="toggleHistory()">
 
-  RECENT CALCULATIONS
+    <span>
+      History
+    </span>
 
-  <button
-    onclick="toggleHistory()"
-    class="historyToggle">
-    ×
-  </button>
+    <span id="historyArrow">
+      ▼
+    </span>
 
-</div>
+  </div>
 
-  <div id="calcHistoryList">
+  <div
+    id="historyContent"
+    style="display:none;">
 
-    No calculations yet
+    <div id="calcHistoryList">
+
+      No calculations yet
+
+    </div>
 
   </div>
 
