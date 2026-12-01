@@ -3827,3 +3827,60 @@ textarea{
   font-size:16px;
 
 }
+
+.historyContainer{
+
+  margin-bottom:20px;
+
+}
+
+.historyBar{
+
+  background:#12284d;
+
+  border:1px solid #16304f;
+
+  border-radius:14px;
+
+  padding:14px 18px;
+
+  color:white;
+
+  cursor:pointer;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  font-weight:700;
+
+}
+
+#historyContent{
+
+  background:#06101f;
+
+  border-left:1px solid #16304f;
+
+  border-right:1px solid #16304f;
+
+  border-bottom:1px solid #16304f;
+
+  border-radius:
+  0 0 14px 14px;
+
+  padding:12px;
+
+}
+
+#calcHistoryList{
+
+  color:#9fdfff;
+
+  line-height:1.8;
+
+  font-size:14px;
+
+}
