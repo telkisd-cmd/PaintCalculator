@@ -1131,27 +1131,52 @@ function initializePhotoUpload(){
 
 let calcValue = "";
 
+let lastResult = false;
+
 let calcHistory = [];
 
 function calcPress(value){
 
+  if(lastResult){
+
+    if(
+      !["+", "-", "*", "/", "%"]
+      .includes(value)
+    ){
+
+      calcValue = "";
+
+    }
+
+    lastResult = false;
+
+  }
+
   if(
-    document.getElementById("calcDisplay").value === "0"
+    document.getElementById(
+      "calcDisplay"
+    ).value === "0"
   ){
+
     calcValue = value;
+
   }
   else{
+
     calcValue += value;
+
   }
 
-  document.getElementById("calcDisplay").value =
+  document.getElementById(
+    "calcDisplay"
+  ).value =
     calcValue;
 
-document.getElementById(
-  "calcExpression"
-).innerText =
-  calcValue;
-  
+  document.getElementById(
+    "calcExpression"
+  ).innerText =
+    calcValue;
+
 }
 
 function calculateResult(){
@@ -1190,6 +1215,8 @@ document.getElementById(
 calcValue =
   result.toString();
 
+    lastResult = true;
+
     document.getElementById("calcDisplay").value =
       calcValue;
 
@@ -1220,6 +1247,8 @@ function clearCalc(){
     "calcExpression"
   ).innerText = "0";
 
+lastResult = false;
+  
 }
 
 function deleteLast(){
