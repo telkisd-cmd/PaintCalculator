@@ -1225,7 +1225,7 @@ let result =
 );
 
 if(
-  calcHistory.length > 20
+  calcHistory.length > 5
 ){
 
   calcHistory.pop();
