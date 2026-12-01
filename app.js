@@ -1207,8 +1207,13 @@ function clearCalc(){
 
   calcValue = "";
 
-  document.getElementById("calcDisplay").value =
-    "0";
+  document.getElementById(
+    "calcDisplay"
+  ).value = "0";
+
+  document.getElementById(
+    "calcExpression"
+  ).innerText = "0";
 
 }
 
