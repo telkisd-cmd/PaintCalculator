@@ -1543,13 +1543,17 @@ for(
 
   }
 
-  portList.push({
+portList.push({
 
-    id:"SP"+i,
+  id:"SP"+i,
 
-    drums:drums
+  drums:drums,
 
-  });
+  area:0,
+
+  rawDrums:0
+
+});
 
 }
 
@@ -1580,13 +1584,17 @@ for(
 
   }
 
-  stbdList.push({
+stbdList.push({
 
-    id:"SP"+(portSprays+i),
+  id:"SP"+(portSprays+i),
 
-    drums:drums
+  drums:drums,
 
-  });
+  area:0,
+
+  rawDrums:0
+
+});
 
 }
 
@@ -1666,6 +1674,16 @@ if(loa > 0){
 
 }
 
+if(height > 0){
+
+  zoneArea =
+    zoneLength *
+    height;
+
+}
+
+s.area = zoneArea;
+  
   distance =
     currentDistance + "m";
 
@@ -1773,6 +1791,8 @@ if(height > 0){
     height;
 
 }
+
+s.area = zoneArea;
   
   distance =
     currentDistance + "m";
@@ -1829,6 +1849,81 @@ ${
   `;
 
 });
+
+if(height > 0){
+
+  let allSprays = [
+    ...portList,
+    ...stbdList
+  ];
+
+  let totalArea = 0;
+
+  allSprays.forEach(s => {
+
+    totalArea += s.area;
+
+  });
+
+  let allocated = 0;
+
+  allSprays.forEach(s => {
+
+    s.rawDrums =
+      (
+        s.area /
+        totalArea
+      ) *
+      totalDrums;
+
+    s.drums =
+      Math.floor(
+        s.rawDrums
+      );
+
+    allocated +=
+      s.drums;
+
+  });
+
+  let remaining =
+    totalDrums -
+    allocated;
+
+  allSprays
+    .sort(
+      (a,b) =>
+
+      (
+        b.rawDrums -
+        Math.floor(
+          b.rawDrums
+        )
+
+      )
+
+      -
+
+      (
+        a.rawDrums -
+        Math.floor(
+          a.rawDrums
+        )
+
+      )
+    );
+
+  for(
+    let i = 0;
+    i < remaining;
+    i++
+  ){
+
+    allSprays[i].drums++;
+
+  }
+
+}
   
 document.getElementById(
   "blueprintAllocation"
