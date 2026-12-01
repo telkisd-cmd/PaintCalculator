@@ -3236,6 +3236,32 @@ document.getElementById(
 
   );
 
+let zones = 0;
+
+[
+  "jtsFlatBottom",
+  "jtsVerticalSides",
+  "jtsBoottop",
+  "jtsTopside",
+  "jtsOther"
+].forEach(id=>{
+
+  if(
+    Number(
+      document.getElementById(id).value
+    ) > 0
+  ){
+    zones++;
+  }
+
+});
+
+document.getElementById(
+  "zoneCounter"
+).innerText =
+  zones +
+  " Zones Active";
+  
 }
 
 function toggleAutoSave(){
