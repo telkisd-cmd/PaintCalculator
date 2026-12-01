@@ -1626,8 +1626,6 @@ portList.forEach((s,index) => {
       (portCount + 1)
     ) * 100;
 
-  let distance = "";
-
 let distance = "";
 
 let zoneLength = 0;
@@ -1735,8 +1733,6 @@ stbdList.forEach((s,index) => {
       /
       (stbdCount + 1)
     ) * 100;
-
-  let distance = "";
 
 let distance = "";
 
