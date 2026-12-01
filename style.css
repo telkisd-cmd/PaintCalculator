@@ -3742,3 +3742,19 @@ textarea{
   font-weight:900 !important;
 
 }
+
+#calcExpression{
+
+  text-align:right;
+
+  color:#7aa8d8;
+
+  font-size:20px;
+
+  min-height:28px;
+
+  margin-bottom:10px;
+
+  opacity:.9;
+
+}
