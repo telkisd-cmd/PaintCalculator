@@ -1199,6 +1199,11 @@ calcValue =
     document.getElementById("calcDisplay").value =
       "Error";
 
+document.getElementById(
+  "calcExpression"
+).innerText =
+  "Invalid Expression";
+    
   }
 
 }
