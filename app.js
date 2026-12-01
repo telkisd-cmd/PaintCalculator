@@ -1716,16 +1716,6 @@ ${
       data-side="port"
     >
 
-${
-  zoneArea > 0
-  ?
-  `<div class="sprayArea">
-     ${Math.round(zoneArea)}m²
-   </div>`
-  :
-  ""
-}
-
   </div>
 
 `;
@@ -1833,16 +1823,6 @@ ${
       class="sprayInput"
       data-side="stbd"
     >
-
-${
-  zoneArea > 0
-  ?
-  `<div class="sprayArea">
-     ${Math.round(zoneArea)}m²
-   </div>`
-  :
-  ""
-}
 
   </div>
 
