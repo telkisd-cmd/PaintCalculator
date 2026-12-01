@@ -1283,47 +1283,118 @@ Summary
 
   </div>
 
-  <div class="calcGrid">
+ <div class="calcGrid">
 
-    <button onclick="clearCalc()">C</button>
+<button class="funcBtn"
+onclick="clearCalc()">
+C
+</button>
 
-    <button onclick="calcPress('Math.sqrt(')">
-    √
-    </button>
+<button class="funcBtn"
+onclick="calcPress('Math.sqrt(')">
+√
+</button>
 
-    <button onclick="deleteLast()">π</button>
+<button class="funcBtn"
+onclick="calcPress('3.141592653589793')">
+π
+</button>
 
-    <button onclick="calcPress('%')">⌫</button>
+<button class="funcBtn"
+onclick="deleteLast()">
+⌫
+</button>
 
-    <button onclick="calcPress('(')">(</button>
+<button class="funcBtn"
+onclick="calcPress('(')">
+(
+</button>
 
-    <button onclick="calcPress(')')">)</button>
-    
-    <button onclick="calcPress('/')">%</button>
+<button class="funcBtn"
+onclick="calcPress(')')">
+)
+</button>
 
-    <button onclick="calcPress('7')">÷</button>
-    <button onclick="calcPress('8')">7</button>
-    <button onclick="calcPress('9')">8</button>
-    <button onclick="calcPress('*')">9</button>
+<button class="funcBtn"
+onclick="calcPress('%')">
+%
+</button>
 
-    <button onclick="calcPress('4')">×</button>
-    <button onclick="calcPress('5')">4</button>
-    <button onclick="calcPress('6')">5</button>
-    <button onclick="calcPress('-')">6</button>
+<button class="operatorBtn"
+onclick="calcPress('/')">
+÷
+</button>
 
-    <button onclick="calcPress('1')">-</button>
-    <button onclick="calcPress('2')">1</button>
-    <button onclick="calcPress('3')">2</button>
-    <button onclick="calcPress('+')">3</button>
+<button onclick="calcPress('7')">
+7
+</button>
 
-    <button onclick="toggleSign()">+</button>
-    <button onclick="calcPress('0')">+/-</button>
-    <button onclick="calcPress('3.141592653589793')">0</button>
-    <button onclick="calcPress('.')">.</button>
-    <button class="equalsBtn" 
-      onclick="calculateResult()">=</button>
+<button onclick="calcPress('8')">
+8
+</button>
 
-  </div>
+<button onclick="calcPress('9')">
+9
+</button>
+
+<button class="operatorBtn"
+onclick="calcPress('*')">
+×
+</button>
+
+<button onclick="calcPress('4')">
+4
+</button>
+
+<button onclick="calcPress('5')">
+5
+</button>
+
+<button onclick="calcPress('6')">
+6
+</button>
+
+<button class="operatorBtn"
+onclick="calcPress('-')">
+-
+</button>
+
+<button onclick="calcPress('1')">
+1
+</button>
+
+<button onclick="calcPress('2')">
+2
+</button>
+
+<button onclick="calcPress('3')">
+3
+</button>
+
+<button class="operatorBtn"
+onclick="calcPress('+')">
++
+</button>
+
+<button class="funcBtn"
+onclick="toggleSign()">
++/-
+</button>
+
+<button onclick="calcPress('0')">
+0
+</button>
+
+<button onclick="calcPress('.')">
+.
+</button>
+
+<button class="equalsBtn"
+onclick="calculateResult()">
+=
+</button>
+
+</div>
 
   <button
   class="calcActionBtn"
