@@ -9,7 +9,6 @@ let summaryData = {
 };
 
 let currentPaintResult = {
-generatePDP()
   position: "",
   coat: "",
   litres: 0,
@@ -1759,7 +1758,7 @@ if(loa > 0){
           loa *
           (
             index /
-            portCount
+            stbdCount
           )
         );
 
