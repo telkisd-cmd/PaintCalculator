@@ -1872,11 +1872,11 @@ height:fit-content;
 
 .jtsCard{
 
-  background:#07142b;
+  background:rgba(17,27,48,.8);
 
-  border:1px solid #16304f;
+  border:1px solid #22395c;
 
-  border-radius:20px;
+  border-radius:16px;
 
   padding:24px;
 
@@ -3897,5 +3897,61 @@ textarea{
   line-height:1.8;
 
   font-size:14px;
+
+}
+
+.jtsSummaryCard{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  background:rgba(17,27,48,.8);
+
+  border:1px solid #22395c;
+
+  border-radius:12px;
+
+  padding:18px;
+
+  margin-bottom:24px;
+
+}
+
+.jtsSummaryLabel{
+
+  color:#90a4ae;
+
+  font-size:13px;
+
+}
+
+#jtsTotalArea{
+
+  font-size:32px;
+
+  font-weight:800;
+
+  color:white;
+
+  letter-spacing:1px;
+
+}
+
+.jtsStatusTag{
+
+  background:rgba(0,180,216,.1);
+
+  color:#00b4d8;
+
+  padding:6px 10px;
+
+  border-radius:4px;
+
+  font-size:12px;
+
+  font-weight:700;
 
 }
