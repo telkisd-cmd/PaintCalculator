@@ -1699,6 +1699,16 @@ portHtml += `
 
     </div>
 
+${
+  zoneArea > 0
+  ?
+  `<div class="sprayArea">
+     ${Math.round(zoneArea)}m²
+   </div>`
+  :
+  ""
+}
+
     <input
       type="number"
       value="${s.drums}"
@@ -1807,6 +1817,15 @@ if(height > 0){
 
 </div>
 
+${
+  zoneArea > 0
+  ?
+  `<div class="sprayArea">
+     ${Math.round(zoneArea)}m²
+   </div>`
+  :
+  ""
+}
 
     <input
       type="number"
