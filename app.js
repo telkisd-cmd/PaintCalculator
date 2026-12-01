@@ -1179,6 +1179,36 @@ function calcPress(value){
 
 }
 
+function renderHistory(){
+
+  let historyBox =
+    document.getElementById(
+      "calcHistoryList"
+    );
+
+  if(!historyBox)
+    return;
+
+  if(calcHistory.length === 0){
+
+    historyBox.innerHTML =
+      "No calculations yet";
+
+    return;
+
+  }
+
+  historyBox.innerHTML =
+    calcHistory
+      .map(item =>
+
+        `<div>${item}</div>`
+
+      )
+      .join("");
+
+}
+
 function calculateResult(){
 
   try{
@@ -1199,9 +1229,11 @@ if(
 ){
 
   calcHistory.pop();
-
+  
 }
 
+renderHistory();
+    
 result =
   Number(
     result.toFixed(10)
@@ -1248,6 +1280,10 @@ function clearCalc(){
   ).innerText = "0";
 
 lastResult = false;
+
+calcHistory = [];
+
+renderHistory();
   
 }
 
