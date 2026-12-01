@@ -1217,7 +1217,9 @@ box-shadow:0 0 20px rgba(0,200,255,0.25);
 
   width:110px;
 
-  padding:4px;
+  min-height:95px;
+
+  padding:6px;
 
   text-align:center;
 
@@ -3691,10 +3693,13 @@ textarea{
 
 .sprayArea{
 
-  margin-top:5px;
+  margin-top:6px;
 
-  font-size:12px;
+  font-size:11px;
 
   color:#9fdfff;
 
+  font-weight:600;
+
 }
+
