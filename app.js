@@ -4315,23 +4315,34 @@ function toggleSign(){
 
 function toggleHistory(){
 
-  let box =
-    document.querySelector(
-      ".calcHistoryCard"
+  let content =
+    document.getElementById(
+      "historyContent"
+    );
+
+  let arrow =
+    document.getElementById(
+      "historyArrow"
     );
 
   if(
-    box.style.display === "none"
+    content.style.display ===
+    "none"
   ){
 
-    box.style.display =
+    content.style.display =
       "block";
 
+    arrow.innerText = "▲";
+
   }
+
   else{
 
-    box.style.display =
+    content.style.display =
       "none";
+
+    arrow.innerText = "▼";
 
   }
 
