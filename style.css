@@ -3806,8 +3806,9 @@ textarea{
 
   line-height:1.7;
 
-  max-height:140px;
+  height:120px;
 
   overflow-y:auto;
 
 }
+
