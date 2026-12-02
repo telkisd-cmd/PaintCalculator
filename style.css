@@ -1072,11 +1072,17 @@ box-shadow:0 0 20px rgba(0,200,255,0.25);
 
 .activeNav{
 
-  background:#18C5F4 !important;
+  background:
+  rgba(0,180,216,.10)
+  !important;
 
-  color:#001225 !important;
+  border:
+  1px solid #00b4d8
+  !important;
 
-  font-weight:700;
+  color:
+  #00b4d8
+  !important;
 
 }
 
