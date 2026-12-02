@@ -114,39 +114,41 @@ Summary
 
 <div class="dashboardContent">
 
-<div class="dashboardHeader">
-
-  <div>
-
-    <div class="mobileHeaderRow">
-
-  <h1>MAIN DASHBOARD</h1>
+<div class="headerLeft">
 
   <button
-    class="mobileMenuBtn"
-    onclick="toggleMobileMenu()">
+    class="headerBackBtn"
+    onclick="showTab('mainMenu')">
 
-    ☰
+    ←
 
   </button>
 
-</div>
+  <div class="headerTitles">
 
-    <p>
-      Marine Coating Control Terminal
+    <h1>
+      INITIAL SPEC
+    </h1>
+
+    <p
+      class="mobileSubtitle"
+      id="jtsVesselInfo">
+
+      NO VESSEL • NO IMO
+
     </p>
 
   </div>
 
-  <button
+</div>
+
+<button
   class="settingsIcon"
   onclick="showTab('settings')">
 
   ⚙
 
-  </button>
-
-</div>
+</button>
     
  <h3 class="quickNavTitle">
   QUICK NAVIGATION MODULES
