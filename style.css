@@ -3149,7 +3149,6 @@ font-size:11px;
 
   grid-template-columns:
     1fr
-    auto
     50px;
 
   gap:10px;
@@ -4344,5 +4343,39 @@ textarea{
   height:18px;
 
   display:block;
+
+}
+
+.otherAreaWrap{
+
+  position:relative;
+
+  width:100%;
+
+}
+
+.otherAreaWrap input{
+
+  width:100%;
+
+  padding-right:45px;
+
+}
+
+.otherAreaWrap span{
+
+  position:absolute;
+
+  right:12px;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  color:#90a4ae;
+
+  font-size:12px;
+
+  font-weight:600;
 
 }
