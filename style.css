@@ -531,17 +531,30 @@ color:#4FC3F7;
 
   margin-bottom:8px;
 
-  background:transparent;
+  border-radius:12px;
 
   border:1px solid transparent;
 
-  border-radius:12px;
+  background:transparent;
 
   color:#90a4ae;
 
   text-align:left;
 
   padding:0 16px;
+
+  font-size:13px;
+
+  font-weight:700;
+
+  transition:.2s;
+
+}
+
+.sidebar button:hover{
+
+  background:
+  rgba(0,180,216,.05);
 
 }
 
@@ -671,7 +684,9 @@ box-shadow:0 0 20px rgba(0,200,255,0.25);
 
   color:white;
 
-  font-size:28px;
+  font-size:20px;
+
+  font-weight:800;
 
   margin:0;
 
@@ -679,13 +694,17 @@ box-shadow:0 0 20px rgba(0,200,255,0.25);
 
 .dashboardHeader p{
 
-  color:#00C8FF;
+  color:#00b4d8;
 
-  font-size:12px;
+  font-size:11px;
 
-  margin-top:4px;
+  font-weight:600;
+
+  letter-spacing:1px;
 
   text-transform:uppercase;
+
+  margin-top:4px;
 
 }
 
@@ -1076,12 +1095,12 @@ box-shadow:0 0 20px rgba(0,200,255,0.25);
   rgba(0,180,216,.10)
   !important;
 
-  border:
-  1px solid #00b4d8
-  !important;
-
   color:
   #00b4d8
+  !important;
+
+  border:
+  1px solid #00b4d8
   !important;
 
 }
@@ -4159,3 +4178,71 @@ textarea{
   color:#00b4d8;
 
 }
+
+.sidebarBrand{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  margin-bottom:32px;
+
+}
+
+.sidebarLogo{
+
+  width:36px;
+
+  height:36px;
+
+  border-radius:10px;
+
+  border:1px solid #00b4d8;
+
+  background:
+  rgba(0,180,216,.10);
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  color:#00b4d8;
+
+  font-size:20px;
+
+}
+
+.sidebarBrandText{
+
+  display:flex;
+
+  flex-direction:column;
+
+}
+
+.sidebarTitle{
+
+  color:white;
+
+  font-size:16px;
+
+  font-weight:800;
+
+}
+
+.sidebarSubtitle{
+
+  color:#00b4d8;
+
+  font-size:10px;
+
+  letter-spacing:1px;
+
+  font-weight:600;
+
+}
+
