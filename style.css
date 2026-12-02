@@ -18,10 +18,10 @@
 }
 
 body{
-background:#121212;
-color:white;
+background:var(--bg);
+color:var(--text);
 font-family:'Manrope',sans-serif;
-padding:0px;
+padding:0;
 margin:0;
 }
 
@@ -496,15 +496,12 @@ color:#4FC3F7;
 
   width:260px;
 
-  min-height:100vh;
+  background:var(--sidebar);
 
-  background:#0b1220;
-
-  border-right:1px solid #16304f;
+  border-right:
+  1px solid var(--border);
 
   padding:24px;
-
-  box-sizing:border-box;
 
 }
 
@@ -530,7 +527,21 @@ color:#4FC3F7;
 
   width:100%;
 
-  margin-bottom:10px;
+  height:44px;
+
+  margin-bottom:8px;
+
+  background:transparent;
+
+  border:1px solid transparent;
+
+  border-radius:12px;
+
+  color:#90a4ae;
+
+  text-align:left;
+
+  padding:0 16px;
 
 }
 
@@ -3603,25 +3614,16 @@ textarea{
 
   flex:1;
 
-  width:100%;
+  padding:32px;
 
-  padding:20px;
+  background:var(--bg);
 
-  box-sizing:border-box;
+  min-width:0;
 
 }
-
 .dashboardLayout{
 
   width:100%;
-
-}
-
-.dashboardContent{
-
-  flex:1;
-
-  min-width:0;
 
 }
 
