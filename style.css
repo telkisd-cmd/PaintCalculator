@@ -1971,11 +1971,15 @@ box-shadow:
 
 .otherRow{
 
+  display:grid;
+
   grid-template-columns:
-    120px
-    1fr
-    160px
-    55px;
+    140px
+    1fr;
+
+  gap:12px;
+
+  align-items:start;
 
 }
 
@@ -3143,11 +3147,16 @@ font-size:11px;
 
   display:grid;
 
-  grid-template-columns:160px 55px;
+  grid-template-columns:
+    1fr
+    auto
+    50px;
 
   gap:10px;
 
   align-items:center;
+
+  margin-top:10px;
 
 }
 
