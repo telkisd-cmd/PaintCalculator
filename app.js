@@ -168,8 +168,37 @@ if(tab==="tools")
   if(tab==="hull")
     document.getElementById("hullTab").style.display = "block";
 
-  if(tab==="jts")
-    document.getElementById("jtsTab").style.display = "block";
+if(tab==="jts"){
+
+  document.getElementById(
+    "jtsTab"
+  ).style.display = "block";
+
+  let vessel =
+    document.getElementById(
+      "vesselName"
+    )?.value || "NO VESSEL";
+
+  let imo =
+    document.getElementById(
+      "imo"
+    )?.value || "NO IMO";
+
+  let info =
+    document.getElementById(
+      "jtsVesselInfo"
+    );
+
+  if(info){
+
+    info.innerText =
+      vessel +
+      " • IMO " +
+      imo;
+
+  }
+
+}
 
   if(tab==="calculator")
     document.getElementById("calculatorTab").style.display = "block";
