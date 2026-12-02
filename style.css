@@ -4328,3 +4328,12 @@ textarea{
 
 }
 
+.paintBrushIcon{
+
+  width:18px;
+
+  height:18px;
+
+  fill:currentColor;
+
+}
