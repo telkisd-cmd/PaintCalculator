@@ -3941,13 +3941,15 @@ textarea{
 
 #jtsTotalArea{
 
-  font-size:32px;
+  font-size:36px;
 
   font-weight:800;
 
   color:white;
 
   letter-spacing:1px;
+
+  margin-top:4px;
 
 }
 
