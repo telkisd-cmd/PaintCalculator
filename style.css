@@ -4035,3 +4035,35 @@ textarea{
   border-color:#00b4d8;
 
 }
+
+.jtsGuideBox{
+
+  margin-top:24px;
+
+  border:1px solid #1c2b47;
+
+  border-radius:12px;
+
+  padding:16px;
+
+}
+
+.jtsGuideTitle{
+
+  color:#90a4ae;
+
+  font-size:12px;
+
+  font-weight:700;
+
+  margin-bottom:8px;
+
+}
+
+.jtsGuideText{
+
+  color:#90a4ae;
+
+  font-size:13px;
+
+}
