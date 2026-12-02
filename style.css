@@ -4067,3 +4067,87 @@ textarea{
   font-size:13px;
 
 }
+
+.dashboardHeader{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  padding:18px 28px;
+
+  border-bottom:1px solid #1c2b47;
+
+}
+
+.headerLeft{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:16px;
+
+}
+
+.headerBackBtn{
+
+  width:36px;
+
+  height:36px;
+
+  border-radius:8px;
+
+  background:#090f1a;
+
+  border:1px solid #1c2b47;
+
+  color:#00b4d8;
+
+  font-size:20px;
+
+  cursor:pointer;
+
+}
+
+.headerTitles{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:4px;
+
+}
+
+.mobileSubtitle{
+
+  color:#00b4d8;
+
+  font-size:11px;
+
+  letter-spacing:1px;
+
+  font-weight:600;
+
+  margin:0;
+
+}
+
+.settingsIcon{
+
+  width:38px;
+
+  height:38px;
+
+  border-radius:10px;
+
+  background:#090f1a;
+
+  border:1px solid #22395c;
+
+  color:#00b4d8;
+
+}
