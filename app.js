@@ -3288,8 +3288,7 @@ let zones = 0;
 document.getElementById(
   "zoneCounter"
 ).innerText =
-  zones +
-  " Zones Active";
+"ACTIVE ZONES: " + zones
   
 }
 
