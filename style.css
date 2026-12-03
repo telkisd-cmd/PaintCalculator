@@ -4415,3 +4415,53 @@ textarea{
 
 }
 
+@media (max-width:768px){
+
+  .otherRow{
+
+    display:grid !important;
+
+    grid-template-columns:
+      90px
+      1fr
+      42px !important;
+
+    gap:8px !important;
+
+    align-items:start !important;
+
+  }
+
+  .otherRow > .jtsLabel{
+
+    margin-top:8px;
+
+  }
+
+  #jtsOtherDescription{
+
+    width:100%;
+
+    margin-bottom:8px;
+
+  }
+
+  .otherAreaWrap{
+
+    width:100%;
+
+    grid-column:2;
+
+  }
+
+  .jtsSendBtn{
+
+    grid-column:3;
+
+    grid-row:1 / span 2;
+
+    align-self:center;
+
+  }
+
+}
