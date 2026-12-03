@@ -1846,16 +1846,14 @@ height:fit-content;
   display:grid;
 
   grid-template-columns:
+
     140px
     1fr
-    40px
-    40px;
+    50px;
 
   gap:12px;
 
   align-items:center;
-
-  margin-bottom:18px;
 
 }
 
@@ -1976,11 +1974,11 @@ box-shadow:
   grid-template-columns:
 
     140px
-    minmax(400px,1fr)
-    190px
+    1fr
+    180px
     50px;
 
-  gap:10px;
+  gap:12px;
 
   align-items:center;
 
@@ -4341,9 +4339,9 @@ textarea{
 
 .otherAreaWrap{
 
-  position:relative;
+  width:180px;
 
-  width:190px;
+  position:relative;
 
 }
 
@@ -4382,3 +4380,38 @@ textarea{
   margin-bottom:0;
 
 }
+
+.sqmInputWrap{
+
+  position:relative;
+
+  width:100%;
+
+}
+
+.sqmInputWrap input{
+
+  width:100%;
+
+  padding-right:45px;
+
+}
+
+.sqmInputWrap span{
+
+  position:absolute;
+
+  right:12px;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  color:#00b4d8;
+
+  font-size:12px;
+
+  font-weight:700;
+
+}
+
