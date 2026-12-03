@@ -1974,12 +1974,15 @@ box-shadow:
   display:grid;
 
   grid-template-columns:
+
     140px
-    1fr;
+    1fr
+    190px
+    50px;
 
-  gap:12px;
+  gap:10px;
 
-  align-items:start;
+  align-items:center;
 
 }
 
@@ -4358,7 +4361,7 @@ textarea{
 
   width:100%;
 
-  padding-right:45px;
+  padding-right:40px;
 
 }
 
@@ -4372,10 +4375,10 @@ textarea{
 
   transform:translateY(-50%);
 
-  color:#90a4ae;
+  color:#00b4d8;
 
   font-size:12px;
 
-  font-weight:600;
+  font-weight:700;
 
 }
