@@ -1976,7 +1976,7 @@ box-shadow:
   grid-template-columns:
 
     140px
-    1fr
+    minmax(400px,1fr)
     190px
     50px;
 
@@ -3148,17 +3148,7 @@ font-size:11px;
 
 .otherRowBottom{
 
-  display:grid;
-
-  grid-template-columns:
-    1fr
-    50px;
-
-  gap:10px;
-
-  align-items:center;
-
-  margin-top:10px;
+  display:contents;
 
 }
 
@@ -4353,13 +4343,15 @@ textarea{
 
   position:relative;
 
-  width:100%;
+  width:190px;
 
 }
 
 .otherAreaWrap input{
 
   width:100%;
+
+  margin-bottom:0;
 
   padding-right:40px;
 
@@ -4380,5 +4372,13 @@ textarea{
   font-size:12px;
 
   font-weight:700;
+
+  pointer-events:none;
+
+}
+
+#jtsOtherDescription{
+
+  margin-bottom:0;
 
 }
