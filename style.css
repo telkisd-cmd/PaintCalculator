@@ -4615,3 +4615,101 @@ textarea{
   }
 
 }
+
+@media (max-width:768px){
+
+  .jtsRow{
+
+    display:flex !important;
+
+    flex-direction:column !important;
+
+    align-items:stretch !important;
+
+    gap:8px !important;
+
+    margin-bottom:18px !important;
+
+  }
+
+  .jtsLabel{
+
+    width:100%;
+
+    font-size:14px;
+
+    margin:0;
+
+  }
+
+  .sqmInputWrap{
+
+    width:100%;
+
+  }
+
+  .sqmInputWrap input{
+
+    width:100%;
+
+  }
+
+  .jtsSendBtn{
+
+    width:42px !important;
+
+    height:42px !important;
+
+    align-self:flex-end;
+
+  }
+
+}
+
+@media (max-width:768px){
+
+  .otherRow{
+
+    display:flex !important;
+
+    flex-direction:column !important;
+
+    align-items:stretch !important;
+
+  }
+
+  #jtsOtherDescription{
+
+    width:100%;
+
+  }
+
+  .otherAreaWrap{
+
+    width:100%;
+
+  }
+
+}
+
+@media (max-width:768px){
+
+  .jtsCard{
+
+    overflow:hidden;
+
+  }
+
+  .dashboardContent{
+
+    overflow-x:hidden !important;
+
+  }
+
+  body{
+
+    overflow-x:hidden !important;
+
+  }
+
+}
