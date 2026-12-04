@@ -4613,31 +4613,19 @@ textarea{
 
 .primaryActionBtn{
 
-  width:100%;
+  margin-top:30px;
 
   height:60px;
-
-  background:#00C8FF;
 
   border:none;
 
   border-radius:12px;
 
+  background:#00C8FF;
+
   color:#00131F;
 
-  font-size:20px;
-
   font-weight:700;
-
-  letter-spacing:.5px;
-
-  text-transform:uppercase;
-
-  cursor:pointer;
-
-  transition:.2s;
-
-  margin-top:30px;
 
 }
 
