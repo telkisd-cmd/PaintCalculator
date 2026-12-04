@@ -4569,9 +4569,13 @@ textarea{
 
   .otherRow .jtsSendBtn{
 
-    margin-left:auto;
+    position:relative;
 
-    margin-top:-42px;
+    top:-58px;
+
+    right:0;
+
+    margin-left:auto;
 
   }
 
