@@ -4567,15 +4567,47 @@ textarea{
 
 @media (max-width:768px){
 
-  .otherRow .jtsSendBtn{
+  .otherRow{
 
     position:relative;
 
-    top:-58px;
+  }
 
-    right:0;
+  .otherRow .jtsSendBtn{
 
-    margin-left:auto;
+    position:absolute;
+
+    right:14px;
+
+    bottom:22px;
+
+    width:42px;
+
+    height:42px;
+
+    margin:0;
+
+  }
+
+  .otherAreaWrap{
+
+    padding-right:58px;
+
+    box-sizing:border-box;
+
+  }
+
+}
+
+@media (max-width:768px){
+
+  .jtsLabel{
+
+    font-size:16px !important;
+
+    font-weight:700 !important;
+
+    letter-spacing:-0.2px;
 
   }
 
