@@ -4404,20 +4404,16 @@ function toggleHistory(){
 
 function updateVesselHeaders(){
 
-const vessel =
-    document.getElementById("vesselName")?.value ||
-    "NO VESSEL";
+    const vessel =
+        document.getElementById("vesselName")?.value ||
+        "NO VESSEL";
 
-const imoValue =
-    document.getElementById("imoNumber")?.value;
+    const imo =
+        document.getElementById("imoNumber")?.value ||
+        "NO IMO";
 
-const text =
-    vessel +
-    " • " +
-    (imoValue
-      ? "IMO " + imoValue
-      : "NO IMO");
-
+    const text =
+        vessel + " • IMO " + imo;
     [
       "paintVesselInfo",
       "hullVesselInfo",
