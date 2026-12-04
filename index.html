@@ -2054,26 +2054,34 @@ alt="Vessel Outline">
   
 <br>
   
-<div class="pdpCard">
+<div class="pdpActionRow">
 
-  <div class="primaryActionBtn">
+  <button
+  class="primaryActionBtn"
+  onclick="generatePDP()">
 
-    <button onclick="generatePDP()">
-      GENERATE PDP
-    </button>
-    
-    <button onclick="exportPDPPDF()">
-      EXPORT PDF
-    </button>
+    GENERATE PDP
 
-    <button onclick="sharePDPPDF()">
-      SHARE PLAN
-    </button>
+  </button>
 
-  </div>
+  <button
+  class="primaryActionBtn"
+  onclick="exportPDPPDF()">
+
+    EXPORT PDF
+
+  </button>
+
+  <button
+  class="primaryActionBtn"
+  onclick="sharePDPPDF()">
+
+    SHARE PLAN
+
+  </button>
 
 </div>
-
+  
 </div> <!-- dashboardContent -->
 
 </div> <!-- dashboardLayout -->
