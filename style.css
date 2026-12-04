@@ -4627,10 +4627,6 @@ textarea{
 
   font-weight:700;
 
-}
-
-.primaryActionBtn:hover{
-
-  background:#33c7e7;
+  width:100%;
 
 }
