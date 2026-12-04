@@ -4405,20 +4405,24 @@ function toggleHistory(){
 function updateVesselHeaders(){
 
     const vessel =
-        document.getElementById("vesselName")?.value ||
+        document.getElementById("vesselName")?.value.trim() ||
         "NO VESSEL";
 
-    const imo =
-        document.getElementById("imoNumber")?.value ||
-        "NO IMO";
+    const imoValue =
+        document.getElementById("imo")?.value.trim();
 
     const text =
-        vessel + " • IMO " + imo;
+        vessel +
+        " • " +
+        (imoValue
+            ? "IMO " + imoValue
+            : "NO IMO");
+
     [
       "paintVesselInfo",
       "hullVesselInfo",
       "pdpVesselInfo"
-    ].forEach(id=>{
+    ].forEach(id => {
 
         const el =
             document.getElementById(id);
