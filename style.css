@@ -4693,10 +4693,6 @@ textarea{
 
 }
 
-.summaryActionBtn:hover{
-
-  background:#35c9e8;
-
 }
 
 .dangerBtn{
@@ -4704,11 +4700,5 @@ textarea{
   background:#EF4444;
 
   color:white;
-
-}
-
-.dangerBtn:hover{
-
-  background:#DC2626;
 
 }
