@@ -4653,3 +4653,62 @@ textarea{
   font-size:14px;
 
 }
+
+.summaryActionBar{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(6,1fr);
+
+  gap:14px;
+
+  width:100%;
+
+}
+
+.summaryActionBtn{
+
+  height:64px;
+
+  background:#20B8DC;
+
+  border:none;
+
+  border-radius:14px;
+
+  color:#00131F;
+
+  font-size:16px;
+
+  font-weight:800;
+
+  text-transform:uppercase;
+
+  cursor:pointer;
+
+  transition:.2s;
+
+  margin:0;
+
+}
+
+.summaryActionBtn:hover{
+
+  background:#35c9e8;
+
+}
+
+.dangerBtn{
+
+  background:#EF4444;
+
+  color:white;
+
+}
+
+.dangerBtn:hover{
+
+  background:#DC2626;
+
+}
