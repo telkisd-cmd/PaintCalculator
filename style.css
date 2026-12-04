@@ -4611,50 +4611,38 @@ textarea{
 
 }
 
-.paintCalculateBtn{
+.primaryActionBtn{
 
   width:100%;
 
-  height:52px;
+  height:64px;
 
-  background:#18B6D6;
+  background:#20B8DC;
 
   border:none;
 
-  border-radius:10px;
+  border-radius:14px;
 
   color:#00131F;
 
-  font-size:15px;
+  font-size:20px;
 
   font-weight:800;
 
-  letter-spacing:.3px;
+  letter-spacing:.5px;
 
   text-transform:uppercase;
-
-  display:flex;
-
-  align-items:center;
-
-  justify-content:center;
-
-  gap:12px;
 
   cursor:pointer;
 
   transition:.2s;
 
-}
-
-.paintCalculateBtn:hover{
-
-  background:#27c8ea;
+  margin-top:18px;
 
 }
 
-.paintCalculateBtn span:last-child{
+.primaryActionBtn:hover{
 
-  font-size:18px;
+  background:#33c7e7;
 
 }
