@@ -4573,22 +4573,6 @@ textarea{
 
   }
 
-  .otherRow .jtsSendBtn{
-
-    position:absolute;
-
-    right:14px;
-
-    bottom:22px;
-
-    width:42px;
-
-    height:42px;
-
-    margin:0;
-
-  }
-
   .otherAreaWrap{
 
     padding-right:58px;
@@ -4608,6 +4592,20 @@ textarea{
     font-weight:700 !important;
 
     letter-spacing:-0.2px;
+
+  }
+
+}
+
+@media (max-width:768px){
+
+  .otherRow .jtsSendBtn{
+
+    align-self:flex-end !important;
+
+    margin-top:8px !important;
+
+    position:static !important;
 
   }
 
