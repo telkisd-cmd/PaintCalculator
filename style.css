@@ -4646,3 +4646,15 @@ textarea{
   transition:.2s;
 
 }
+
+.paintCalculateBtn:hover{
+
+  background:#27c8ea;
+
+}
+
+.paintCalculateBtn span:last-child{
+
+  font-size:18px;
+
+}
