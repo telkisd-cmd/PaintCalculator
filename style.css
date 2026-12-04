@@ -4630,3 +4630,26 @@ textarea{
   width:100%;
 
 }
+
+.pdpActionRow{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:12px;
+
+  margin-top:20px;
+
+}
+
+.pdpActionRow .primaryActionBtn{
+
+  height:56px;
+
+  margin-top:0;
+
+  font-size:14px;
+
+}
