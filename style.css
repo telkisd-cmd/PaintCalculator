@@ -4417,272 +4417,93 @@ textarea{
 
 @media (max-width:768px){
 
-  /* CARD */
+  .dashboardHeader{
+
+    padding:12px 16px !important;
+
+  }
+
+  .dashboardHeader h1{
+
+    font-size:16px !important;
+
+  }
+
+  .mobileSubtitle{
+
+    font-size:10px !important;
+
+    white-space:nowrap;
+
+  }
+
+  .settingsIcon{
+
+    width:38px !important;
+
+    height:38px !important;
+
+    flex-shrink:0;
+
+  }
+
+  .jtsSummaryCard{
+
+    width:100%;
+
+    box-sizing:border-box;
+
+  }
 
   .jtsCard{
 
-    padding:16px;
+    width:100%;
+
+    max-width:100%;
+
+    box-sizing:border-box;
+
+    overflow:hidden;
+
+    padding:14px;
 
   }
 
-  /* STANDARD ROWS */
+  .jtsCardHeader{
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+  }
+
+  #zoneCounter{
+
+    font-size:11px;
+
+  }
 
   .jtsRow{
-
-    display:grid;
-
-    grid-template-columns:
-      90px
-      1fr
-      42px;
-
-    gap:8px;
-
-    align-items:center;
-
-    margin-bottom:12px;
-
-  }
-
-  .jtsLabel{
-
-    font-size:13px;
-
-    font-weight:600;
-
-    color:#90a4ae;
-
-  }
-
-  .sqmInputWrap{
-
-    width:100%;
-
-  }
-
-  .sqmInputWrap input{
-
-    height:36px;
-
-    font-size:14px;
-
-    padding-right:40px;
-
-  }
-
-  .sqmInputWrap span{
-
-    right:12px;
-
-    font-size:11px;
-
-    color:#00b4d8;
-
-  }
-
-  .jtsSendBtn{
-
-    width:36px;
-
-    height:36px;
-
-    min-width:36px;
-
-    border-radius:10px;
-
-  }
-
-  /* OTHER ROW */
-
-  .otherRow{
-
-    display:grid;
-
-    grid-template-columns:
-      90px
-      1fr
-      42px;
-
-    gap:8px;
-
-    align-items:start;
-
-  }
-
-  #jtsOtherDescription{
-
-    width:100%;
-
-    min-height:54px;
-
-    margin-bottom:8px;
-
-  }
-
-  .otherAreaWrap{
-
-    width:100%;
-
-  }
-
-  .otherAreaWrap input{
-
-    width:100%;
-
-    height:36px;
-
-    padding-right:40px;
-
-  }
-
-  .otherAreaWrap span{
-
-    right:12px;
-
-    font-size:11px;
-
-    color:#00b4d8;
-
-  }
-
-  .otherRowBottom{
 
     display:flex;
 
     flex-direction:column;
 
+    align-items:stretch;
+
     gap:8px;
 
-  }
-
-  /* GUIDE BOX */
-
-  .jtsGuideBox{
-
-    margin-top:16px;
-
-  }
-
-}
-
-@media (max-width:768px){
-
-  .otherRow{
-
-    display:grid !important;
-
-    grid-template-columns:
-      90px
-      1fr
-      42px !important;
-
-    gap:8px !important;
-
-    align-items:start !important;
-
-  }
-
-  .otherRow > .jtsLabel{
-
-    margin-top:8px;
-
-  }
-
-  #jtsOtherDescription{
-
-    width:100%;
-
-    margin-bottom:8px;
-
-  }
-
-  .otherAreaWrap{
-
-    width:100%;
-
-    grid-column:2;
-
-  }
-
-  .jtsSendBtn{
-
-    grid-column:3;
-
-    grid-row:1 / span 2;
-
-    align-self:center;
-
-  }
-
-}
-
-@media (max-width:768px){
-
-  .jtsRow{
-
-    display:flex !important;
-
-    flex-direction:column !important;
-
-    align-items:stretch !important;
-
-    gap:8px !important;
-
-    margin-bottom:18px !important;
+    margin-bottom:16px;
 
   }
 
   .jtsLabel{
 
-    width:100%;
-
     font-size:14px;
 
-    margin:0;
-
   }
 
-  .sqmInputWrap{
-
-    width:100%;
-
-  }
-
-  .sqmInputWrap input{
-
-    width:100%;
-
-  }
-
-  .jtsSendBtn{
-
-    width:42px !important;
-
-    height:42px !important;
-
-    align-self:flex-end;
-
-  }
-
-}
-
-@media (max-width:768px){
-
-  .otherRow{
-
-    display:flex !important;
-
-    flex-direction:column !important;
-
-    align-items:stretch !important;
-
-  }
-
-  #jtsOtherDescription{
-
-    width:100%;
-
-  }
+  .sqmInputWrap,
 
   .otherAreaWrap{
 
@@ -4690,13 +4511,39 @@ textarea{
 
   }
 
-}
+  .sqmInputWrap input,
 
-@media (max-width:768px){
+  .otherAreaWrap input,
 
-  .jtsCard{
+  #jtsOtherDescription{
 
-    overflow:hidden;
+    width:100%;
+
+    box-sizing:border-box;
+
+  }
+
+  .jtsSendBtn{
+
+    align-self:flex-end;
+
+    width:42px;
+
+    height:42px;
+
+  }
+
+  .otherRow{
+
+    display:flex;
+
+    flex-direction:column;
+
+  }
+
+  body{
+
+    overflow-x:hidden !important;
 
   }
 
@@ -4704,11 +4551,11 @@ textarea{
 
     overflow-x:hidden !important;
 
-  }
+    width:100% !important;
 
-  body{
+    max-width:100% !important;
 
-    overflow-x:hidden !important;
+    padding:12px !important;
 
   }
 
