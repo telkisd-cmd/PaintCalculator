@@ -4700,3 +4700,9 @@ textarea{
   color:white;
 
 }
+
+.dangerBtn:hover{
+
+  background:#DC2626;
+
+}
