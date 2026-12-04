@@ -4401,3 +4401,36 @@ function toggleHistory(){
   }
 
 }
+
+function updateVesselHeaders(){
+
+const vessel =
+    document.getElementById("vesselName")?.value ||
+    "NO VESSEL";
+
+const imoValue =
+    document.getElementById("imoNumber")?.value;
+
+const text =
+    vessel +
+    " • " +
+    (imoValue
+      ? "IMO " + imoValue
+      : "NO IMO");
+
+    [
+      "paintVesselInfo",
+      "hullVesselInfo",
+      "pdpVesselInfo"
+    ].forEach(id=>{
+
+        const el =
+            document.getElementById(id);
+
+        if(el){
+            el.textContent = text;
+        }
+
+    });
+
+}
