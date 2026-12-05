@@ -4710,3 +4710,15 @@ textarea{
   background:#DC2626;
 
 }
+
+.sideIcon{
+
+  width:16px;
+
+  height:16px;
+
+  fill:currentColor;
+
+  flex-shrink:0;
+
+}
