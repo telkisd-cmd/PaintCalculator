@@ -4711,6 +4711,16 @@ textarea{
 
 }
 
+.sidebar button{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+}
+
 .sideIcon{
 
   width:16px;
@@ -4720,5 +4730,11 @@ textarea{
   fill:currentColor;
 
   flex-shrink:0;
+
+}
+
+.activeNav .sideIcon{
+
+  color:#00b4d8;
 
 }
