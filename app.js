@@ -160,7 +160,7 @@ if(tab==="tools")
       el.classList.add("activeNav")
     );
 
-if(tab==="weather")
+if(tab==="weatherTab")
   document
     .querySelectorAll(".navWeather")
     .forEach(el =>
@@ -220,7 +220,7 @@ if(tab==="jts"){
   if(tab==="tools")
   document.getElementById("toolsTab").style.display = "block";
 
-  if(tab==="weather")
+  if(tab==="weatherTab")
   document.getElementById("weatherTab").style.display = "block";
 
   if(tab==="summary"){
