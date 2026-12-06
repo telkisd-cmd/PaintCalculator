@@ -96,6 +96,7 @@ function showTab(tab){
   document.getElementById("pdpTab").style.display = "none";
   document.getElementById("calculatorTab").style.display = "none";
   document.getElementById("toolsTab").style.display = "none";
+  document.getElementById("weatherTab").style.display = "none";
 
   document
   .querySelectorAll(".activeNav")
@@ -158,6 +159,13 @@ if(tab==="tools")
     .forEach(el =>
       el.classList.add("activeNav")
     );
+
+if(tab==="weather")
+  document
+    .querySelectorAll(".navWeather")
+    .forEach(el =>
+      el.classList.add("activeNav")
+    );
   
   if(tab==="mainMenu")
     document.getElementById("mainMenuTab").style.display = "block";
@@ -211,6 +219,9 @@ if(tab==="jts"){
 
   if(tab==="tools")
   document.getElementById("toolsTab").style.display = "block";
+
+  if(tab==="weather")
+  document.getElementById("weatherTab").style.display = "block";
 
   if(tab==="summary"){
 
