@@ -4434,3 +4434,49 @@ function updateVesselHeaders(){
     });
 
 }
+
+function detectLocation(){
+
+    navigator.geolocation.getCurrentPosition(
+        async position => {
+
+            const lat =
+                position.coords.latitude;
+
+            const lon =
+                position.coords.longitude;
+
+            loadWeather(lat,lon);
+
+        }
+    );
+
+}
+
+async function loadWeather(lat,lon){
+
+    const url =
+    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,rain&hourly=temperature_2m,rain`;
+
+    const response =
+        await fetch(url);
+
+    const data =
+        await response.json();
+
+    document.getElementById(
+        "weatherCurrent"
+    ).innerHTML =
+
+    `
+      <h2>
+        ${data.current.temperature_2m}°C
+      </h2>
+
+      <p>
+        Rain:
+        ${data.current.rain}
+      </p>
+    `;
+
+}
