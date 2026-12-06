@@ -3603,16 +3603,209 @@ id="temperatureResult">
 </div>
 
 <!-- WEATHER FORECAST -->
-  
+
 <div
 id="weatherTab"
-style="display:none">
+style="display:none;">
 
-<div class="vesselCard">
+<div class="dashboardLayout">
 
-  <div class="dashboardHeader">
+<div class="sidebar">
 
-    <div>
+<div class="sidebarBrand">
+
+<div class="sidebarLogo">
+
+  <img
+    src="pcp-logo.png"
+    alt="PCP Logo">
+
+</div>
+
+  <div class="sidebarBrandText">
+
+    <div class="sidebarTitle">
+      PCP
+    </div>
+
+    <div class="sidebarSubtitle">
+      Paint Calculator Pro
+    </div>
+
+  </div>
+
+</div>
+
+<button
+class="dashboardHomeBtn navDashboard"
+onclick="showTab('mainMenu')">
+
+<svg
+class="sideIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M3 3h8v8H3zm10 0h8v5h-8zm0 7h8v11h-8zm-10 10h8v-7H3z"/>
+
+</svg>
+
+<span>Dashboard</span>
+
+</button>
+
+<button
+class="navPaint"
+onclick="showTab('paint')">
+
+<svg
+class="sideIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M12 2C7.6 2 4 5.3 4 9.4c0 2.6 1.7 4.7 4.1 5.7.8.3 1.2.9 1.2 1.7 0 1.3 1 2.2 2.3 2.2h.9c3.9 0 7.5-3.3 7.5-8.1C20 5.8 16.4 2 12 2z"/>
+
+</svg>
+
+<span>Paint Calculator</span>
+
+</button>
+
+<button
+class="navHull"
+onclick="showTab('hull')">
+
+<svg
+class="sideIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M3 15h18l-2 4H5l-2-4zm3-6h12l2 4H4l2-4z"/>
+
+</svg>
+
+<span>Hull Calculator</span>
+
+</button>
+
+<button
+class="navJts"
+onclick="showTab('jts')">
+
+<svg
+class="sideIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5"/>
+
+</svg>
+
+<span>Initial Spec</span>
+
+</button>
+
+<button
+class="navCalculator"
+onclick="showTab('calculator')">
+
+<svg
+class="sideIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M6 2h12v20H6V2zm3 3h6v3H9V5zm0 6h2v2H9v-2zm4 0h2v2h-2v-2zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z"/>
+
+</svg>
+
+<span>Calculator</span>
+
+</button>
+
+<button
+class="navPdp"
+onclick="showTab('pdp')">
+
+<svg
+class="sideIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M4 20V4h2v16H4zm7 0V10h2v10h-2zm7 0V6h2v14h-2z"/>
+
+</svg>
+
+<span>Paint Distribution Plan</span>
+
+</button>
+
+<button
+class="navTools"
+onclick="showTab('tools')">
+
+<svg
+class="sideIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M12 2l2.5 4.5L20 8l-4 4 .8 5.5L12 15l-4.8 2.5L8 12 4 8l5.5-1.5L12 2z"/>
+
+</svg>
+
+<span>Tools</span>
+
+</button>
+
+  <button
+class="navWeather"onclick="showTab('weatherTab')">
+
+<svg
+class="sideIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M6 19h13a4 4 0 0 0 .4-8A6 6 0 0 0 7 8a5 5 0 0 0-1 11z"/>
+
+</svg>
+
+<span>Weather Forecast</span>
+
+</button>
+
+<button
+class="navSummary"
+onclick="showTab('summary')">
+
+<svg
+class="sideIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M6 2h9l5 5v15H6V2zm2 8h8v2H8v-2zm0 4h8v2H8v-2z"/>
+
+</svg>
+
+<span>Summary</span>
+
+</button>
+
+</div>
+
+<div class="dashboardContent">
+
+<div class="dashboardHeader">
+
+  <div>
+
+    <div class="mobileHeaderRow">
 
       <h1>
 
@@ -3620,73 +3813,121 @@ style="display:none">
 
       </h1>
 
-      <p
-      class="mobileSubtitle"
-      id="weatherVesselInfo">
+      <button
+      class="mobileMenuBtn"
+      onclick="toggleMobileMenu()">
 
-        NO VESSEL • NO IMO
+        ☰
 
-      </p>
+      </button>
 
     </div>
 
+    <p
+    class="mobileSubtitle"
+    id="weatherVesselInfo">
+
+      NO VESSEL • NO IMO
+
+    </p>
+
   </div>
 
-</div>
+<button
+class="settingsIcon"
+onclick="showTab('settings')">
 
-<div class="weatherSearchRow">
+<svg
+viewBox="0 0 24 24"
+class="settingsSvg">
 
-  <input
-  id="weatherLocation"
-  type="text"
-  placeholder="Enter location">
+<path
+d="M12 8.5A3.5 3.5 0 1 0 12 15.5A3.5 3.5 0 1 0 12 8.5Z"
+fill="none"/>
 
-  <button
-  id="gpsBtn"
-  onclick="detectLocation()">
+<path
+d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+fill="none"/>
 
-    📍
+</svg>
 
-  </button>
-
-</div>
-
-  <div
-class="weatherCard">
-
-<div id="weatherCurrent">
-
-Select location
+</button>
 
 </div>
 
-</div>
-  
-<div
-class="weatherCard">
+<div class="settingsCard">
 
 <h3>
 
-Hourly Forecast
+CURRENT LOCATION
 
 </h3>
 
-<div
-id="weatherHourly">
+<div class="weatherSearchRow">
+
+<input
+id="weatherLocation"
+type="text"
+placeholder="Enter city or port">
+
+<button
+id="gpsBtn"
+onclick="detectLocation()">
+
+📍
+
+</button>
+
+</div>
+
+</div>
+
+<div class="settingsCard">
+
+<h3>
+
+CURRENT WEATHER
+
+</h3>
+
+<div id="weatherCurrent">
+
+Select location to load weather
+
+</div>
+
+</div>
+
+<div class="settingsCard">
+
+<h3>
+
+24 HOUR FORECAST
+
+</h3>
+
+<div id="weatherHourly">
 
 No data
 
 </div>
 
 </div>
-  
-  <div
-class="weatherSource">
+
+<div class="settingsCard">
+
+<div class="weatherSource">
 
 ⓘ Weather data provided by Open‑Meteo
 
 </div>
-  
+
+</div>
+
+</div>
+
+</div>
+
 </div>
   
 <!-- SETTINGS -->
