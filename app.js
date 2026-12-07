@@ -4479,6 +4479,18 @@ async function getLocationSuccess(position){
         lon
     );
 
+    document.getElementById(
+        "weatherLocation"
+    ).value =
+        "Current Location";
+
+    loadWeather(
+        lat,
+        lon,
+        "Current Location",
+        ""
+    );
+
 }
 
 function getLocationError(){
