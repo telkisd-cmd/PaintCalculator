@@ -4544,15 +4544,15 @@ async function loadWeather(
     country
 ){
 
-    const response =
-    await fetch(
-
-`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code`
-
-    );
+const response =
+await fetch(
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code`
+);
 
     const data =
         await response.json();
+
+  console.log(data);
 
     document.getElementById(
         "weatherCurrent"
