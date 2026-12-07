@@ -4448,20 +4448,43 @@ function updateVesselHeaders(){
 
 }
 
-function detectLocation(){
+async function detectLocation(){
+
+    if(!navigator.geolocation){
+
+        alert(
+          "Geolocation is not supported."
+        );
+
+        return;
+    }
 
     navigator.geolocation.getCurrentPosition(
-        async position => {
+        getLocationSuccess,
+        getLocationError
+    );
 
-            const lat =
-                position.coords.latitude;
+}
 
-            const lon =
-                position.coords.longitude;
+async function getLocationSuccess(position){
 
-            loadWeather(lat,lon);
+    const lat =
+        position.coords.latitude;
 
-        }
+    const lon =
+        position.coords.longitude;
+
+    console.log(
+        lat,
+        lon
+    );
+
+}
+
+function getLocationError(){
+
+    alert(
+      "Unable to get location."
     );
 
 }
