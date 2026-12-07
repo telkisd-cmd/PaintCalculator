@@ -4537,6 +4537,23 @@ function getLocationError(){
 
 }
 
+function toggleForecastDay(id){
+
+    const box =
+        document.getElementById(id);
+
+    if(box.style.display === "block"){
+
+        box.style.display = "none";
+
+    }else{
+
+        box.style.display = "block";
+
+    }
+
+}
+
 async function loadWeather(
     lat,
     lon,
@@ -4546,7 +4563,7 @@ async function loadWeather(
 
 const response =
 await fetch(
-`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code`
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min`
 );
 
     const data =
@@ -4554,6 +4571,9 @@ await fetch(
 
 const hourly =
     data.hourly;
+
+  const daily =
+    data.daily;
 
   let sixHourHTML = "";
 
@@ -4617,6 +4637,76 @@ const hour =
     "weatherSixHours"
 ).innerHTML =
     sixHourHTML;
+
+  let dailyHTML = "";
+
+  for(let d = 0; d < daily.time.length; d++){
+
+    const dayName =
+        new Date(daily.time[d])
+        .toLocaleDateString(
+            "en-US",
+            {
+                weekday:"long"
+            }
+        );
+
+    const maxTemp =
+        daily.temperature_2m_max[d];
+
+    const minTemp =
+        daily.temperature_2m_min[d];
+
+    const dayCode =
+        daily.weather_code[d];
+
+    dailyHTML += `
+
+    <div class="forecastDayCard">
+
+        <div
+        class="forecastDayHeader"
+        onclick="toggleForecastDay('forecastDay${d}')">
+
+            <div>
+
+                ${weatherIcon(dayCode)}
+
+            </div>
+
+            <div>
+
+                ${dayName}
+
+            </div>
+
+            <div>
+
+                ${minTemp}° / ${maxTemp}°
+
+            </div>
+
+        </div>
+
+        <div
+        id="forecastDay${d}"
+        class="forecastDayDetail"
+        style="display:none">
+
+            Loading...
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+  document.getElementById(
+    "weatherForecast"
+).innerHTML =
+    dailyHTML;
   
   console.log(data);
 
