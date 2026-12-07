@@ -20,6 +20,8 @@ let pdpData = [];
 
 let vesselPhotoData = "";
 
+let weatherLocations = [];
+
 // ------------------------
 // STARTUP
 // ------------------------
@@ -4491,3 +4493,92 @@ async function loadWeather(lat,lon){
     `;
 
 }
+
+async function searchWeatherLocation(){
+
+    const query =
+        document
+        .getElementById(
+            "weatherLocation"
+        )
+        .value
+        .trim();
+
+    if(query.length < 2){
+
+        document.getElementById(
+            "weatherSuggestions"
+        ).innerHTML = "";
+
+        return;
+    }
+
+    const response =
+        await fetch(
+            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`
+        );
+
+    const data =
+        await response.json();
+
+    weatherLocations =
+        data.results || [];
+
+    let html = "";
+
+    weatherLocations.forEach(
+        (place,index)=>{
+
+        html += `
+        <div
+        class="weatherSuggestion"
+        onclick="selectWeatherLocation(${index})">
+
+            ${place.name},
+            ${place.country}
+
+        </div>`;
+    });
+
+    document.getElementById(
+        "weatherSuggestions"
+    ).innerHTML = html;
+
+}
+
+function selectWeatherLocation(index){
+
+    const place =
+        weatherLocations[index];
+
+    document.getElementById(
+        "weatherLocation"
+    ).value =
+        place.name + ", " + place.country;
+
+    document.getElementById(
+        "weatherSuggestions"
+    ).innerHTML = "";
+
+    loadWeather(
+        place.latitude,
+        place.longitude,
+        place.name,
+        place.country
+    );
+
+}
+
+function weatherSearchEnter(event){
+
+    if(event.key !== "Enter")
+        return;
+
+    if(weatherLocations.length > 0){
+
+        selectWeatherLocation(0);
+
+    }
+
+}
+
