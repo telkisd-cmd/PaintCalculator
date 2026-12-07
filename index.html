@@ -3870,6 +3870,11 @@ id="weatherLocation"
 type="text"
 placeholder="Enter city or port">
 
+<div
+id="weatherSuggestions"
+class="weatherSuggestions">
+</div>
+  
 <button
 id="gpsBtn"
 onclick="detectLocation()">
@@ -3892,7 +3897,7 @@ CURRENT WEATHER
 
 <div id="weatherCurrent">
 
-Select location to load weather
+No weather loaded
 
 </div>
 
@@ -3902,11 +3907,11 @@ Select location to load weather
 
 <h3>
 
-24 HOUR FORECAST
+NEXT 6 HOURS
 
 </h3>
 
-<div id="weatherHourly">
+<div id="weatherSixHours">
 
 No data
 
@@ -3914,6 +3919,38 @@ No data
 
 </div>
 
+<div class="settingsCard">
+
+<h3>
+
+REMAINING DAY & NEXT DAYS
+
+</h3>
+
+<div id="weatherForecast">
+
+No data
+
+</div>
+
+</div>
+
+  <button
+class="paintActionBtn summaryBtn"
+onclick="sendWeatherToSummary()">
+
+SEND TO SUMMARY
+
+</button>
+
+  <button
+class="paintActionBtn"
+onclick="exportForecastReport()">
+
+FORECAST REPORT
+
+</button>
+  
 <div class="settingsCard">
 
 <div class="weatherSource">
