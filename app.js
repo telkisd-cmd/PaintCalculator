@@ -4901,42 +4901,38 @@ function buildDayForecast(dayIndex, daily, hourly){
                 }
             );
 
-        html += `
+      html += `
 
-        <div class="forecastHourRow">
+<div class="forecastHourRow">
 
-            <span>
-                ${timeText}
-            </span>
+    <div class="forecastTime">
+        ${timeText}
+    </div>
 
-            <span>
-                ${weatherIcon(
-                    hourly.weather_code[i]
-                )}
-            </span>
+    <div class="forecastIcon">
+        ${weatherIcon(
+            hourly.weather_code[i]
+        )}
+    </div>
 
-            <span>
-                ${hourly.temperature_2m[i]}°C
-            </span>
+    <div class="forecastTemp">
+        ${hourly.temperature_2m[i]}°C
+    </div>
 
-            <span>
-                ☔ ${hourly.precipitation_probability[i]}%
-            </span>
+    <div class="forecastRain">
+        ☔ ${hourly.precipitation_probability[i]}%
+    </div>
 
-            <span>
-                🌬 ${hourly.wind_speed_10m[i]} km/h
-            </span>
+    <div class="forecastWind">
+        🌬 ${hourly.wind_speed_10m[i]} km/h
+        ${getWindDirection(
+            hourly.wind_direction_10m[i]
+        )}
+    </div>
 
-            <span>
-                ${getWindDirection(
-                    hourly.wind_direction_10m[i]
-                )}
-            </span>
+</div>
 
-        </div>
-
-        `;
-
+`;
     }
 
     return html;
