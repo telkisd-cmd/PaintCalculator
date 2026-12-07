@@ -4483,6 +4483,8 @@ async function getLocationSuccess(position){
 
         );
 
+      console.log(await response.text());
+
         const data =
             await response.json();
 
