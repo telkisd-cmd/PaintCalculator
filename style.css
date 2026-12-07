@@ -4865,3 +4865,35 @@ textarea{
 
 }
 
+#weatherSixHours{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(6,1fr);
+
+  gap:12px;
+
+}
+
+.weatherHourBox{
+
+  background:#07142b;
+
+  border:1px solid #16304f;
+
+  border-radius:12px;
+
+  padding:12px;
+
+  text-align:center;
+
+}
+
+.weatherHourBox div:nth-child(2){
+
+  font-size:24px;
+
+  margin:8px 0;
+
+}
