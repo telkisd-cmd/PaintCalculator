@@ -3868,7 +3868,9 @@ CURRENT LOCATION
 <input
 id="weatherLocation"
 type="text"
-placeholder="Enter city or port">
+placeholder="Enter city or port"
+oninput="searchWeatherLocation()"
+onkeydown="weatherSearchEnter(event)">
 
 <div
 id="weatherSuggestions"
