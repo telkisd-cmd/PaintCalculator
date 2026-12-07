@@ -4479,9 +4479,11 @@ async function getLocationSuccess(position){
         const response =
         await fetch(
 
-`https://geocode.maps.co/reverse?lat=${lat}&lon=${lon}`
+https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}
 
         );
+
+      console.log(data);
 
       console.log(await response.text());
 
