@@ -4931,3 +4931,17 @@ textarea{
   border-top:1px solid #16304f;
 
 }
+
+.forecastHourRow{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  padding:8px 0;
+
+  border-bottom:1px solid #16304f;
+
+}
