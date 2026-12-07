@@ -4478,17 +4478,13 @@ async function getLocationSuccess(position){
 
         const response =
         await fetch(
-
-'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}'
-
+`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`
         );
-
-      console.log(data);
-
-      console.log(await response.text());
 
         const data =
             await response.json();
+
+        console.log(data);
 
         const locationName =
             data.address.city ||
@@ -4518,7 +4514,9 @@ async function getLocationSuccess(position){
 
     }
 
-    catch{
+    catch(error){
+
+        console.log(error);
 
         loadWeather(
             lat,
@@ -4530,7 +4528,6 @@ async function getLocationSuccess(position){
     }
 
 }
-
 
 function getLocationError(){
 
