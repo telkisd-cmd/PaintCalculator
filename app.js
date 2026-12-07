@@ -4474,24 +4474,59 @@ async function getLocationSuccess(position){
     const lon =
         position.coords.longitude;
 
-    console.log(
-        lat,
-        lon
-    );
+    try{
 
-    document.getElementById(
-        "weatherLocation"
-    ).value =
-        "Current Location";
+        const response =
+        await fetch(
 
-    loadWeather(
-        lat,
-        lon,
-        "Current Location",
-        ""
-    );
+`https://geocode.maps.co/reverse?lat=${lat}&lon=${lon}`
+
+        );
+
+        const data =
+            await response.json();
+
+        const locationName =
+            data.address.city ||
+            data.address.town ||
+            data.address.village ||
+            data.address.county ||
+            "Current Location";
+
+        const country =
+            data.address.country || "";
+
+        const fullLocation =
+            locationName +
+            (country ? ", " + country : "");
+
+        document.getElementById(
+            "weatherLocation"
+        ).value =
+            fullLocation;
+
+        loadWeather(
+            lat,
+            lon,
+            locationName,
+            country
+        );
+
+    }
+
+    catch{
+
+        loadWeather(
+            lat,
+            lon,
+            "Current Location",
+            ""
+        );
+
+    }
 
 }
+
 
 function getLocationError(){
 
