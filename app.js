@@ -4563,7 +4563,7 @@ async function loadWeather(
 
 const response =
 await fetch(
-`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min`
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min`
 );
 
     const data =
@@ -4842,6 +4842,34 @@ function weatherIcon(code){
 
 }
 
+function getWindDirection(degrees){
+
+    if(degrees >= 337.5 || degrees < 22.5)
+        return "N";
+
+    if(degrees < 67.5)
+        return "NE";
+
+    if(degrees < 112.5)
+        return "E";
+
+    if(degrees < 157.5)
+        return "SE";
+
+    if(degrees < 202.5)
+        return "S";
+
+    if(degrees < 247.5)
+        return "SW";
+
+    if(degrees < 292.5)
+        return "W";
+
+    return "NW";
+
+}
+
+
 function buildDayForecast(dayIndex, hourly){
 
     let html = "";
@@ -4872,29 +4900,37 @@ function buildDayForecast(dayIndex, hourly){
 
         html += `
 
-        <div class="forecastHourRow">
+<div class="forecastHourRow">
 
-            <span>
+    <span>
+        ${timeText}
+    </span>
 
-                ${timeText}
+    <span>
+        ${weatherIcon(
+            hourly.weather_code[index]
+        )}
+    </span>
 
-            </span>
+    <span>
+        ${hourly.temperature_2m[index]}°C
+    </span>
 
-            <span>
+    <span>
+        ☔ ${hourly.precipitation_probability[index]}%
+    </span>
 
-                ${weatherIcon(
-                    hourly.weather_code[index]
-                )}
+    <span>
+        🌬 ${hourly.wind_speed_10m[index]} km/h
+    </span>
 
-            </span>
+    <span>
+        ${getWindDirection(
+            hourly.wind_direction_10m[index]
+        )}
+    </span>
 
-            <span>
-
-                ${hourly.temperature_2m[index]}°C
-
-            </span>
-
-        </div>
+</div>
 
         `;
 
