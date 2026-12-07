@@ -4559,9 +4559,18 @@ const hourly =
 
   for(let i = 0; i < 6; i++){
 
-    const hour =
-        hourly.time[i]
-        .split("T")[1];
+ const dateObj =
+    new Date(hourly.time[i]);
+
+const hour =
+    dateObj.toLocaleTimeString(
+        "en-US",
+        {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        }
+    );
 
     const temp =
         hourly.temperature_2m[i];
