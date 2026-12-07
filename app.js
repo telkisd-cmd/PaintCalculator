@@ -4693,7 +4693,11 @@ id="forecastDay${d}"
 class="forecastDayDetail"
 style="display:none">
 
-    ${buildDayForecast(d, hourly)}
+${buildDayForecast(
+    d,
+    daily,
+    hourly
+)}
 
 </div>
 
@@ -4870,25 +4874,24 @@ function getWindDirection(degrees){
 }
 
 
-function buildDayForecast(dayIndex, hourly){
+function buildDayForecast(dayIndex, daily, hourly){
 
     let html = "";
 
-    const dayDate =
-        hourly.time[dayIndex * 24]
-        .split("T")[0];
+    const selectedDate =
+        daily.time[dayIndex];
 
-    for(let h = 0; h < 24; h += 2){
+    for(let i = 0; i < hourly.time.length; i++){
 
-        const index =
-            dayIndex * 24 + h;
+        const hourlyDate =
+            hourly.time[i].split("T")[0];
 
-        if(!hourly.time[index])
+        if(hourlyDate !== selectedDate)
             continue;
 
         const timeText =
             new Date(
-                hourly.time[index]
+                hourly.time[i]
             ).toLocaleTimeString(
                 "en-US",
                 {
@@ -4900,37 +4903,37 @@ function buildDayForecast(dayIndex, hourly){
 
         html += `
 
-<div class="forecastHourRow">
+        <div class="forecastHourRow">
 
-    <span>
-        ${timeText}
-    </span>
+            <span>
+                ${timeText}
+            </span>
 
-    <span>
-        ${weatherIcon(
-            hourly.weather_code[index]
-        )}
-    </span>
+            <span>
+                ${weatherIcon(
+                    hourly.weather_code[i]
+                )}
+            </span>
 
-    <span>
-        ${hourly.temperature_2m[index]}°C
-    </span>
+            <span>
+                ${hourly.temperature_2m[i]}°C
+            </span>
 
-    <span>
-        ☔ ${hourly.precipitation_probability[index]}%
-    </span>
+            <span>
+                ☔ ${hourly.precipitation_probability[i]}%
+            </span>
 
-    <span>
-        🌬 ${hourly.wind_speed_10m[index]} km/h
-    </span>
+            <span>
+                🌬 ${hourly.wind_speed_10m[i]} km/h
+            </span>
 
-    <span>
-        ${getWindDirection(
-            hourly.wind_direction_10m[index]
-        )}
-    </span>
+            <span>
+                ${getWindDirection(
+                    hourly.wind_direction_10m[i]
+                )}
+            </span>
 
-</div>
+        </div>
 
         `;
 
