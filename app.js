@@ -4557,7 +4557,14 @@ const hourly =
 
   let sixHourHTML = "";
 
-  for(let i = 0; i < 6; i++){
+  const currentHour =
+    new Date().getHours();
+
+for(
+    let i = currentHour;
+    i < currentHour + 6;
+    i++
+){
 
  const dateObj =
     new Date(hourly.time[i]);
