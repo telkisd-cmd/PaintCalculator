@@ -4780,3 +4780,33 @@ textarea{
   margin-top:20px;
 
 }
+
+.weatherSuggestions{
+
+  margin-top:8px;
+
+  border-radius:10px;
+
+  overflow:hidden;
+
+  background:#07142b;
+
+  border:1px solid #16304f;
+
+}
+
+.weatherSuggestion{
+
+  padding:12px;
+
+  cursor:pointer;
+
+  border-bottom:1px solid #16304f;
+
+}
+
+.weatherSuggestion:hover{
+
+  background:#12284d;
+
+}
