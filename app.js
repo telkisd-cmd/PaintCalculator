@@ -4688,14 +4688,14 @@ const hour =
 
         </div>
 
-        <div
-        id="forecastDay${d}"
-        class="forecastDayDetail"
-        style="display:none">
+<div
+id="forecastDay${d}"
+class="forecastDayDetail"
+style="display:none">
 
-            Loading...
+    ${buildDayForecast(d, hourly)}
 
-        </div>
+</div>
 
     </div>
 
@@ -4839,5 +4839,67 @@ function weatherIcon(code){
         return "⛈";
 
     return "☁️";
+
+}
+
+function buildDayForecast(dayIndex, hourly){
+
+    let html = "";
+
+    const dayDate =
+        hourly.time[dayIndex * 24]
+        .split("T")[0];
+
+    for(let h = 0; h < 24; h += 2){
+
+        const index =
+            dayIndex * 24 + h;
+
+        if(!hourly.time[index])
+            continue;
+
+        const timeText =
+            new Date(
+                hourly.time[index]
+            ).toLocaleTimeString(
+                "en-US",
+                {
+                    hour:"2-digit",
+                    minute:"2-digit",
+                    hour12:true
+                }
+            );
+
+        html += `
+
+        <div class="forecastHourRow">
+
+            <span>
+
+                ${timeText}
+
+            </span>
+
+            <span>
+
+                ${weatherIcon(
+                    hourly.weather_code[index]
+                )}
+
+            </span>
+
+            <span>
+
+                ${hourly.temperature_2m[index]}°C
+
+            </span>
+
+        </div>
+
+        `;
+
+    }
+
+    return html;
 
 }
