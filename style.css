@@ -4751,9 +4751,31 @@ textarea{
 
 #gpsBtn{
 
-  width:60px;
+  width:56px;
 
-  margin:0;
+  height:56px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  background:#20B8DC;
+
+  border:none;
+
+  border-radius:12px;
+
+}
+
+.gpsIcon{
+
+  width:22px;
+
+  height:22px;
+
+  color:white;
 
 }
 
@@ -4783,6 +4805,8 @@ textarea{
 
 .weatherSuggestions{
 
+  width:100%;
+  
   margin-top:8px;
 
   border-radius:10px;
@@ -4810,3 +4834,32 @@ textarea{
   background:#12284d;
 
 }
+
+.weatherSearchArea{
+
+  width:100%;
+
+  position:relative;
+
+}
+
+.weatherActionRow{
+
+  display:flex;
+
+  gap:12px;
+
+  margin-top:20px;
+
+}
+
+.weatherActionRow .paintActionBtn{
+
+  flex:1;
+
+  margin:0;
+
+  height:56px;
+
+}
+
