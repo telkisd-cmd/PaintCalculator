@@ -4479,7 +4479,7 @@ async function getLocationSuccess(position){
         const response =
         await fetch(
 
-https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}
+'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}'
 
         );
 
