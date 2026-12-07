@@ -4559,11 +4559,6 @@ const hourly =
 
   for(let i = 0; i < 6; i++){
 
-    document.getElementById(
-    "weatherSixHours"
-).innerHTML =
-    sixHourHTML;
-
     const hour =
         hourly.time[i]
         .split("T")[1];
@@ -4601,6 +4596,11 @@ const hourly =
     `;
 
 }
+
+      document.getElementById(
+    "weatherSixHours"
+).innerHTML =
+    sixHourHTML;
   
   console.log(data);
 
