@@ -4552,6 +4552,56 @@ await fetch(
     const data =
         await response.json();
 
+const hourly =
+    data.hourly;
+
+  let sixHourHTML = "";
+
+  for(let i = 0; i < 6; i++){
+
+    document.getElementById(
+    "weatherSixHours"
+).innerHTML =
+    sixHourHTML;
+
+    const hour =
+        hourly.time[i]
+        .split("T")[1];
+
+    const temp =
+        hourly.temperature_2m[i];
+
+    const code =
+        hourly.weather_code[i];
+
+    sixHourHTML += `
+
+    <div class="weatherHourBox">
+
+        <div>
+
+            ${hour}
+
+        </div>
+
+        <div>
+
+            ${weatherIcon(code)}
+
+        </div>
+
+        <div>
+
+            ${temp}°C
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+  
   console.log(data);
 
     document.getElementById(
@@ -4662,3 +4712,26 @@ function weatherSearchEnter(event){
 
 }
 
+function weatherIcon(code){
+
+    if(code === 0)
+        return "☀️";
+
+    if(code <= 3)
+        return "🌤";
+
+    if(code <= 48)
+        return "☁️";
+
+    if(code <= 67)
+        return "🌦";
+
+    if(code <= 82)
+        return "🌧";
+
+    if(code <= 99)
+        return "⛈";
+
+    return "☁️";
+
+}
