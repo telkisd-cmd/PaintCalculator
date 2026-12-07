@@ -4489,30 +4489,39 @@ function getLocationError(){
 
 }
 
-async function loadWeather(lat,lon){
-
-    const url =
-    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,rain&hourly=temperature_2m,rain`;
+async function loadWeather(
+    lat,
+    lon,
+    locationName,
+    country
+){
 
     const response =
-        await fetch(url);
+    await fetch(
+
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code`
+
+    );
 
     const data =
         await response.json();
 
     document.getElementById(
         "weatherCurrent"
-    ).innerHTML =
+    ).innerHTML = `
 
-    `
-      <h2>
-        ${data.current.temperature_2m}°C
-      </h2>
+        <h2>
 
-      <p>
-        Rain:
-        ${data.current.rain}
-      </p>
+            ${data.current.temperature_2m}°C
+
+        </h2>
+
+        <p>
+
+            ${locationName}
+
+        </p>
+
     `;
 
 }
