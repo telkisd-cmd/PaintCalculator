@@ -3863,6 +3863,8 @@ CURRENT LOCATION
 
 </h3>
 
+<div class="weatherSearchArea">  
+  
 <div class="weatherSearchRow">
 
 <input
@@ -3871,22 +3873,32 @@ type="text"
 placeholder="Enter city or port"
 oninput="searchWeatherLocation()"
 onkeydown="weatherSearchEnter(event)">
+  
+<button
+id="gpsBtn"
+onclick="detectLocation()">
+
+<svg
+class="gpsIcon"
+viewBox="0 0 24 24">
+
+<path
+fill="currentColor"
+d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+
+</svg>
+
+</button>
+
+</div>
 
 <div
 id="weatherSuggestions"
 class="weatherSuggestions">
 </div>
   
-<button
-id="gpsBtn"
-onclick="detectLocation()">
-
-📍
-
-</button>
-
 </div>
-
+  
 </div>
 
 <div class="settingsCard">
@@ -3937,21 +3949,25 @@ No data
 
 </div>
 
-  <button
-class="paintActionBtn summaryBtn"
-onclick="sendWeatherToSummary()">
-
-SEND TO SUMMARY
-
-</button>
+<div class="weatherActionRow">
 
   <button
-class="paintActionBtn"
-onclick="exportForecastReport()">
+  class="paintActionBtn summaryBtn"
+  onclick="sendWeatherToSummary()">
 
-FORECAST REPORT
+    SEND TO SUMMARY
 
-</button>
+  </button>
+
+  <button
+  class="paintActionBtn"
+  onclick="exportForecastReport()">
+
+    FORECAST REPORT
+
+  </button>
+
+</div>
   
 <div class="settingsCard">
 
