@@ -4563,7 +4563,7 @@ async function loadWeather(
 
 const response =
 await fetch(
-`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min`
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min`
 );
 
     const data =
@@ -4607,27 +4607,23 @@ const hour =
 
     sixHourHTML += `
 
-    <div class="weatherHourBox">
+<div class="weatherHourBox">
 
-        <div>
+    <div>${hour}</div>
 
-            ${hour}
+    <div>${weatherIcon(code)}</div>
 
-        </div>
+    <div>${temp}°C</div>
 
-        <div>
+    <div class="rainMm">
 
-            ${weatherIcon(code)}
-
-        </div>
-
-        <div>
-
-            ${temp}°C
-
-        </div>
+        ☔ ${
+          hourly.precipitation[i]
+        } mm
 
     </div>
+
+</div>
 
     `;
 
@@ -4717,6 +4713,14 @@ ${buildDayForecast(
     document.getElementById(
         "weatherCurrent"
     ).innerHTML = `
+
+<div class="weatherRainNow">
+
+☔ ${
+    hourly.precipitation[currentHour]
+} mm
+
+</div>
 
         <h2>
 
@@ -4919,9 +4923,17 @@ function buildDayForecast(dayIndex, daily, hourly){
         ${hourly.temperature_2m[i]}°C
     </div>
 
-    <div class="forecastRain">
-        ☔ ${hourly.precipitation_probability[i]}%
-    </div>
+<div class="forecastRain">
+
+    ☔ ${hourly.precipitation_probability[i]}%
+
+</div>
+
+<div class="forecastMm">
+
+    ${hourly.precipitation[i]} mm
+
+</div>
 
     <div class="forecastWind">
         🌬 ${hourly.wind_speed_10m[i]} km/h
