@@ -22,6 +22,8 @@ let vesselPhotoData = "";
 
 let weatherLocations = [];
 
+let weatherSummary = {};
+
 // ------------------------
 // STARTUP
 // ------------------------
@@ -4568,6 +4570,34 @@ await fetch(
 
     const data =
         await response.json();
+
+  window.lastWeatherData =
+    data;
+
+weatherSummary = {
+
+    location:
+        locationName +
+        (country
+            ? ", " + country
+            : ""),
+
+    temperature:
+        data.current.temperature_2m,
+
+    icon:
+        weatherIcon(
+            data.current.weather_code
+        ),
+
+    weatherCode:
+        data.current.weather_code,
+
+    date:
+        new Date()
+        .toLocaleString()
+
+};
 
 const hourly =
     data.hourly;
