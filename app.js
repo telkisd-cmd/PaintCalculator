@@ -229,6 +229,48 @@ if(tab==="jts"){
 
   if(tab==="summary"){
 
+if(
+    weatherSummary.temperature !==
+    undefined
+){
+
+document.getElementById(
+  "summaryWeatherCard"
+).style.display =
+  "block";
+
+document.getElementById(
+  "summaryWeatherCard"
+).innerHTML = `
+
+<h3>
+Weather Snapshot
+</h3>
+
+<p>
+
+${weatherSummary.icon}
+
+${weatherSummary.temperature}°C
+
+</p>
+
+<p>
+
+${weatherSummary.location}
+
+</p>
+
+<p>
+
+${weatherSummary.date}
+
+</p>
+
+`;
+
+}
+    
     document.getElementById("summaryTab").style.display = "block";
 
     document.getElementById("summaryVesselTitle").innerText =
