@@ -3272,6 +3272,152 @@ async function sharePDF(){
 
 }
 
+async function createForecastPDF(){
+
+const { jsPDF } =
+window.jspdf;
+
+const doc =
+new jsPDF();
+
+let y = 20;
+
+doc.setFontSize(22);
+
+doc.text(
+"FORECAST REPORT",
+20,
+y
+);
+
+y += 20;
+
+doc.setFontSize(12);
+
+doc.text(
+"VESSEL : " +
+(
+document.getElementById(
+"vesselName"
+)?.value || "-"
+),
+20,
+y
+);
+
+y += 10;
+
+doc.text(
+"IMO : " +
+(
+document.getElementById(
+"imo"
+)?.value || "-"
+),
+20,
+y
+);
+
+y += 10;
+
+doc.text(
+"LOCATION : " +
+(
+document.getElementById(
+"location"
+)?.value || "-"
+),
+20,
+y
+);
+
+y += 10;
+
+doc.text(
+"INSPECTOR : " +
+(
+document.getElementById(
+"inspector"
+)?.value || "-"
+),
+20,
+y
+);
+
+y += 20;
+
+if(weatherSummary.temperature){
+
+doc.text(
+"CURRENT WEATHER",
+20,
+y
+);
+
+y += 10;
+
+doc.text(
+weatherSummary.icon
++
+" "
++
+weatherSummary.temperature
++
+"°C",
+20,
+y
+);
+
+y += 10;
+
+doc.text(
+weatherSummary.location,
+20,
+y
+);
+
+y += 10;
+
+doc.text(
+weatherSummary.date,
+20,
+y
+);
+
+}
+
+return doc;
+
+}
+
+async function exportForecastPDF(){
+
+const doc =
+await createForecastPDF();
+
+let vesselName =
+
+document.getElementById(
+"vesselName"
+)?.value ||
+
+"Vessel";
+
+doc.save(
+
+vesselName.replaceAll(
+" ",
+"_"
+)
+
++
+
+"_Forecast_Report.pdf"
+
+);
+
+}
+
 function sendHullAreaToPaint(
   position,
   area
