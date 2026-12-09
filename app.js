@@ -3304,6 +3304,12 @@ window.jspdf;
 const doc =
 new jsPDF();
 
+if(!window.lastWeatherData){
+
+return doc;
+
+}
+  
 let y = 20;
 
 doc.setFontSize(22);
@@ -3370,7 +3376,10 @@ y
 
 y += 20;
 
-if(weatherSummary.temperature){
+if(window.lastWeatherData){
+
+const current =
+window.lastWeatherData.current;
 
 doc.text(
 "CURRENT WEATHER",
@@ -3383,7 +3392,7 @@ y += 10;
 doc.text(
 
 getWeatherText(
-  weatherSummary.weatherCode
+current.weather_code
 )
 
 +
@@ -3392,7 +3401,7 @@ getWeatherText(
 
 +
 
-weatherSummary.temperature
+current.temperature_2m
 
 +
 
@@ -3406,7 +3415,7 @@ y
 y += 10;
 
 doc.text(
-weatherSummary.location,
+window.lastWeatherLocation || "-",
 20,
 y
 );
@@ -3414,10 +3423,13 @@ y
 y += 10;
 
 doc.text(
-weatherSummary.date,
+new Date()
+.toLocaleString(),
 20,
 y
 );
+
+y += 15;
 
 }
 
