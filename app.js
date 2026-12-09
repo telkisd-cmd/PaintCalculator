@@ -3351,11 +3351,24 @@ y
 y += 10;
 
 doc.text(
-"LOCATION : " +
+"VESSEL LOCATION : " +
 (
 document.getElementById(
 "location"
 )?.value || "-"
+),
+20,
+y
+);
+
+  y += 10;
+
+doc.text(
+"FORECAST LOCATION : " +
+(
+window.lastWeatherLocation
+||
+"-"
 ),
 20,
 y
@@ -3381,29 +3394,44 @@ if(window.lastWeatherData){
 const current =
 window.lastWeatherData.current;
 
+  const hourly =
+window.lastWeatherData.hourly;
+
+const currentHour =
+new Date().getHours();
+
+doc.setFontSize(16);
+
 doc.text(
 "CURRENT WEATHER",
 20,
 y
 );
 
-y += 10;
+y += 12;
+
+doc.setFontSize(11);
 
 doc.text(
 
+"Condition : " +
+
 getWeatherText(
 current.weather_code
-)
+),
 
-+
+20,
+y
 
-" "
+);
 
-+
+y += 8;
 
-current.temperature_2m
+doc.text(
 
-+
+"Temperature : " +
+
+current.temperature_2m +
 
 "°C",
 
@@ -3412,21 +3440,55 @@ y
 
 );
 
-y += 10;
+y += 8;
 
 doc.text(
-window.lastWeatherLocation || "-",
+
+"Rain : " +
+
+hourly.precipitation[
+currentHour
+]
+
++
+
+" mm",
+
 20,
 y
+
 );
 
-y += 10;
+y += 8;
 
 doc.text(
-new Date()
-.toLocaleString(),
+
+"Location : " +
+
+(
+window.lastWeatherLocation
+||
+
+"-"
+),
+
 20,
 y
+
+);
+
+y += 8;
+
+doc.text(
+
+"Report Time : " +
+
+new Date()
+.toLocaleString(),
+
+20,
+y
+
 );
 
 y += 15;
