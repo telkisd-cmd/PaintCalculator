@@ -3606,6 +3606,71 @@ y
 y += 8;
 
 }
+
+  doc.addPage();
+
+y = 20;
+
+  doc.setFontSize(18);
+
+doc.text(
+"REMAINING DAY & NEXT DAYS",
+20,
+y
+);
+
+y += 15;
+
+  const daily =
+window.lastWeatherData.daily;
+
+  doc.setFontSize(11);
+
+for(
+let d = 0;
+d < daily.time.length;
+d++
+){
+
+  const dayName =
+
+new Date(
+daily.time[d]
+)
+
+.toLocaleDateString(
+"en-US",
+{
+weekday:"long"
+}
+);
+
+  const minTemp =
+
+daily.temperature_2m_min[d];
+
+const maxTemp =
+
+daily.temperature_2m_max[d];
+
+  doc.text(
+dayName,
+20,
+y
+);
+
+doc.text(
+minTemp +
+"° / " +
+maxTemp +
+"°",
+120,
+y
+);
+
+y += 10;
+
+  }
   
 return doc;
 
