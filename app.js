@@ -3272,6 +3272,30 @@ async function sharePDF(){
 
 }
 
+function getWeatherText(code){
+
+if(code === 0)
+return "Clear Sky";
+
+if(code <= 3)
+return "Partly Cloudy";
+
+if(code <= 48)
+return "Cloudy";
+
+if(code <= 67)
+return "Rain";
+
+if(code <= 82)
+return "Heavy Rain";
+
+if(code <= 99)
+return "Thunderstorm";
+
+return "Unknown";
+
+}
+
 async function createForecastPDF(){
 
 const { jsPDF } =
@@ -3357,15 +3381,26 @@ y
 y += 10;
 
 doc.text(
-weatherSummary.icon
+
+getWeatherText(
+  weatherSummary.weatherCode
+)
+
 +
+
 " "
+
 +
+
 weatherSummary.temperature
+
 +
+
 "°C",
+
 20,
 y
+
 );
 
 y += 10;
@@ -4762,30 +4797,7 @@ await fetch(
   window.lastWeatherData =
     data;
 
-weatherSummary = {
 
-    location:
-        locationName +
-        (country
-            ? ", " + country
-            : ""),
-
-    temperature:
-        data.current.temperature_2m,
-
-    icon:
-        weatherIcon(
-            data.current.weather_code
-        ),
-
-    weatherCode:
-        data.current.weather_code,
-
-    date:
-        new Date()
-        .toLocaleString()
-
-};
 
 const hourly =
     data.hourly;
@@ -5041,6 +5053,50 @@ function weatherSearchEnter(event){
         selectWeatherLocation(0);
 
     }
+
+}
+
+function sendWeatherToSummary(){
+
+if(!window.lastWeatherData){
+
+    alert(
+      "Load weather forecast first"
+    );
+
+    return;
+}
+
+let locationText =
+
+document.getElementById(
+    "weatherLocation"
+).value || "-";
+
+weatherSummary = {
+
+    location:
+        locationText,
+
+    temperature:
+        window.lastWeatherData.current.temperature_2m,
+
+    icon:
+        weatherIcon(
+          window.lastWeatherData.current.weather_code
+        ),
+
+    weatherCode:
+        window.lastWeatherData.current.weather_code,
+
+    date:
+        new Date().toLocaleString()
+
+};
+
+alert(
+  "Weather added to Summary"
+);
 
 }
 
