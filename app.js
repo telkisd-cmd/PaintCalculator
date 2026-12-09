@@ -3468,6 +3468,70 @@ y
 );
 
 y += 8;
+
+const hourly =
+window.lastWeatherData.hourly;
+
+const currentHour =
+new Date().getHours();
+
+for(
+let i=currentHour;
+i<currentHour+6;
+i++
+){
+
+const timeText =
+
+new Date(
+hourly.time[i]
+)
+.toLocaleTimeString(
+"en-US",
+{
+hour:"2-digit",
+minute:"2-digit",
+hour12:true
+}
+);
+
+doc.text(
+timeText,
+20,
+y
+);
+
+doc.text(
+hourly.temperature_2m[i]
++"°C",
+60,
+y
+);
+
+doc.text(
+hourly.precipitation_probability[i]
++"%",
+90,
+y
+);
+
+doc.text(
+hourly.precipitation[i]
++"",
+120,
+y
+);
+
+doc.text(
+hourly.wind_speed_10m[i]
++"km/h",
+150,
+y
+);
+
+y += 8;
+
+}
   
 return doc;
 
