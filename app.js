@@ -3421,12 +3421,70 @@ y
 
 }
 
+doc.addPage();
+
+y = 20;
+
+doc.setFontSize(18);
+
+doc.text(
+"NEXT 6 HOURS",
+20,
+y
+);
+
+y += 15;
+
+  doc.setFontSize(10);
+
+doc.text(
+"TIME",
+20,
+y
+);
+
+doc.text(
+"TEMP",
+60,
+y
+);
+
+doc.text(
+"RAIN %",
+90,
+y
+);
+
+doc.text(
+"MM",
+120,
+y
+);
+
+doc.text(
+"WIND",
+150,
+y
+);
+
+y += 8;
+  
 return doc;
 
 }
 
 async function exportForecastPDF(){
 
+if(!window.lastWeatherData){
+
+alert(
+"Load weather data first"
+);
+
+return;
+
+}
+  
 const doc =
 await createForecastPDF();
 
@@ -4797,7 +4855,13 @@ await fetch(
   window.lastWeatherData =
     data;
 
+window.lastWeatherLocation =
 
+locationName +
+
+(country
+ ? ", " + country
+ : "");
 
 const hourly =
     data.hourly;
