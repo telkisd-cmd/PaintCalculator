@@ -3715,13 +3715,23 @@ const maxTemp =
 
 daily.temperature_2m_max[d];
 
+  const rainChance =
+
+daily.precipitation_probability_max[d];
+
+const maxWind =
+
+daily.wind_speed_10m_max[d];
+
 const weatherText =
 
 getWeatherText(
 daily.weather_code[d]
 );
 
-  doc.text(
+doc.setFontSize(11);
+
+doc.text(
 dayName,
 20,
 y
@@ -3733,15 +3743,47 @@ weatherText,
 y
 );
 
+y += 8;
+
+doc.setFontSize(10);
+
 doc.text(
+"Temp : " +
 minTemp +
 "° / " +
 maxTemp +
 "°",
-150,
+30,
 y
 );
 
+y += 7;
+
+doc.text(
+"Rain : " +
+rainChance +
+"%",
+30,
+y
+);
+
+y += 7;
+
+doc.text(
+"Wind : " +
+maxWind +
+" km/h",
+30,
+y
+);
+
+doc.line(
+20,
+y + 3,
+190,
+y + 3
+);
+  
 y += 10;
 
   }
@@ -5123,7 +5165,7 @@ async function loadWeather(
 
 const response =
 await fetch(
-`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min`
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max`
 );
 
     const data =
